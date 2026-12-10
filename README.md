@@ -6,7 +6,16 @@ Bedrock sits beside Pocock's plugin, it does not replace it. Skills it doesn't c
 
 ## Install
 
-Install Pocock's plugin first, then bedrock, with Claude Code's plugin commands. Until bedrock is in a marketplace, load it from a local checkout:
+Inside Claude Code, install Pocock's plugin first, then bedrock:
+
+```
+/plugin marketplace add mattpocock/skills
+/plugin install mattpocock-skills@mattpocock
+/plugin marketplace add rcmendes/bedrock
+/plugin install bedrock@bedrock
+```
+
+Run `/bedrock:setup` once per project. To try a local checkout instead:
 
 ```bash
 claude --plugin-dir /path/to/bedrock
