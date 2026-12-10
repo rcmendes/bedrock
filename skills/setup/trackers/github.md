@@ -1,6 +1,6 @@
 # Tracker adapter: GitHub
 
-Access: the `gh` CLI. Required setting: `github_repo` (`org/repo`), the one repo that holds every issue, because work can span several repos. Pass it as `--repo <github_repo>` on every call.
+Access: the `gh` CLI, version 2.94.0 or newer (the release that added `--parent` and `--blocked-by`; verified on 2.106). Sub-issues need github.com or GHES 3.17+, and blocked-by relationships need GHES 3.19+. Required setting: `github_repo` (`org/repo`), the one repo that holds every issue, because work can span several repos. Pass it as `--repo <github_repo>` on every call.
 
 Label rule: before any `--label` or `--add-label`, check that the label exists with `gh label list --repo <github_repo>`. When one is missing, report it and ask the user (or offer to create it, on the user's yes); never create a label silently with `gh label create`.
 
@@ -10,10 +10,10 @@ Label rule: before any `--label` or `--add-label`, check that the label exists w
 `gh issue create --repo <github_repo> --title ... --body ...`. Keep the issue number as the parent reference. Use `--body-file` for long bodies.
 
 ### create child
-`gh issue create --parent <n>` with the kind label: it attaches the new issue as a sub-issue (needs a recent `gh`; verified on 2.106). If `gh issue create --help` has no `--parent`, see Fallbacks.
+`gh issue create --parent <n>` with the kind label: it attaches the new issue as a sub-issue.
 
 ### link blocker
-Use the native relationship: `gh issue create --blocked-by <n>` for a new issue, or `gh issue edit <m> --add-blocked-by <n>` for an existing one (verified on 2.106). If `--help` shows neither flag, see Fallbacks. Also add the edge label (`names.edge.<snapshot|merge|release>`) to the blocked issue with `gh issue edit --add-label`. See Fallbacks.
+Use the native relationship: `gh issue create --blocked-by <n>` for a new issue, or `gh issue edit <m> --add-blocked-by <n>` for an existing one Also add the edge label (`names.edge.<snapshot|merge|release>`) to the blocked issue with `gh issue edit --add-label`.
 
 ### link after
 Add a line `names.after` with `#n` substituted for the earlier issue's number to the body of the later issue (`gh issue edit --body`), keeping the rest of the body.
@@ -41,10 +41,6 @@ GitHub issues are only open or closed, so status is a label. Remove any other `n
 
 ### ticket reference
 `#n` inside `github_repo`, or `<github_repo>#n` from another repo's PR.
-
-## Fallbacks
-
-Where a native relationship (sub-issue, "blocked by") is missing in the installed `gh`, use the label or a body line instead: `Blocked by: #n` in the body, plus the edge label; for a sub-issue, a `Parent: #n` line in the child's body. Say so in the run log, naming the relationship and the fallback used. Do not invent `gh` subcommands.
 
 ## Default names
 
