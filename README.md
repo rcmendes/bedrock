@@ -31,14 +31,16 @@ claude --plugin-dir /path/to/bedrock
 | `/bedrock:specify` | Turns the conversation into a spec. Each user story is its own file or tracker issue, and the spec holds only links. Adds Threat Model, Non-functional Requirements and Acceptance Criteria sections. |
 | `/bedrock:spec-view` | Shows a spec and its linked stories as one document. Read-only, with an optional generated `spec.full.md`. |
 | `/bedrock:decompose` | Breaks a spec into one-repo tracer-bullet tickets with typed edges (`merge` by default, `snapshot` and `release` only with a reason), human vs agent kinds, and story coverage. |
+| `/bedrock:implement` | Builds work test-first in an isolated worktree or branch (`isolation` in `layout.md`), runs the `verify` command, commits, then runs `code-review`. Two modes: ticket mode builds one ticket (or work you describe); spec mode builds a whole spec across its tickets and repos, one integration branch per repo, and opens one draft PR per repo. Human tickets are never given to an agent. |
 | `/bedrock:ship` | Opens the draft PRs for a finished spec or ticket set: one per repo, in merge order from the tickets' blocking edges, with developer-oriented bodies and sibling PRs linked. |
 
 ## What `setup` writes
 
 ```
-docs/agents/layout.md          topology, glossary and ADR paths, repos (read by bedrock skills)
+docs/agents/layout.md          topology, glossary and ADR paths, repos, `isolation` (worktree or branch), `verify` command (read by bedrock skills)
 docs/agents/domain.md          what to read before exploring (Pocock's file name)
 docs/agents/issue-tracker.md   the chosen tracker's operations (Pocock's file name)
+docs/agents/work-tracking.md   optional: claims, heartbeats, checkpoints and asks for `implement` (Orbit only); absent means work tracking is off
 GLOSSARY-MAP.md                one line per repo or context: glossary and ADR paths
 .agents/workspace.yaml         multi-repo only: repo names, paths, roles
 CLAUDE.md or AGENTS.md         an "## Agent skills" block pointing at the above
@@ -60,17 +62,17 @@ Skill names carry over where the job is the same (`specify`, `decompose`, `grill
 
 **Open runs.** Finish them in kinetic, or stop where they are. Bedrock cannot read `runs/<run-id>/` or its `.kinetic/state.json`. To continue the work in bedrock, take the spec and the open tickets (see below) and run `/bedrock:decompose` on the spec, or start from the tickets that are already in your tracker.
 
-**Project config.** `<project>/.kinetic/config.json` and any repo-root `.kinetic.json` are not read. Run `/bedrock:setup` once per project instead: it asks for topology, tracker and doc locations and writes `docs/agents/`. Carry over by hand the tracker choice and its settings (for example the GitHub repo or Jira project), the label and status names (`names`), and each repo's path. Verify and setup commands and `pr_template` have no bedrock equivalent.
+**Project config.** `<project>/.kinetic/config.json` and any repo-root `.kinetic.json` are not read. Run `/bedrock:setup` once per project instead: it asks for topology, tracker and doc locations and writes `docs/agents/`. Carry over by hand the tracker choice and its settings (for example the GitHub repo or Jira project), the label and status names (`names`), and each repo's path. Kinetic's verify command maps to `verify` in `layout.md` (setup detects one per repo and asks you to confirm it). Setup commands and `pr_template` have no bedrock equivalent.
 
 **Tickets.**
 - GitHub, GitLab, Jira, Linear and Orbit tickets stay where they are. Point the matching adapter at the same repo, project or Board and bedrock reads them. Keep the label and status names the same, or set the adapter's `names` to what your tickets already use.
 - Local-tracker tickets (`<run_dir>/issues/NN-<repo>-<slug>.md`) are a view of kinetic state, not a source of truth, and bedrock's local tracker uses a different layout (`.scratch/<feature>/`, see below). Copy the bodies you still need, or publish them to a real tracker.
 
-**Skills with no bedrock version.** `map`, `discover`, `run`, `cleanup`, `catalog-*`, `bare-*`, `doctor`, `status`, `update`, `start`, `ask` and `implement` are dropped: they depend on run directories and state, or something else already does the job (`boot`, `setup`, Pocock's `tdd`, `claude plugin update`).
+**Skills with no bedrock version.** `map`, `discover`, `run`, `cleanup`, `catalog-*`, `bare-*`, `doctor`, `status`, `update`, `start` and `ask` are dropped: they depend on run directories and state, or something else already does the job (`boot`, `setup`, Pocock's `tdd`, `claude plugin update`). `implement` is back as `/bedrock:implement`, without run directories or state files.
 
 ## Status
 
-Version 0.1.0. Tested by running the skills headless against a scratch two-repo workspace and a private GitHub repo. `ship` was exercised end to end on a scratch two-repo workspace: local tracker, merge edge between repos, a `ships_with` group and an open human-ticket blocker, producing two linked draft PRs on GitHub. Not yet tested: the quiz step in `decompose` run interactively, the Jira and Linear adapters, and `gh` versions without `--parent` (the adapter describes a body-line fallback).
+Version 0.1.0. Tested by running the skills headless against a scratch two-repo workspace and a private GitHub repo. `ship` was exercised end to end on a scratch two-repo workspace: local tracker, merge edge between repos, a `ships_with` group and an open human-ticket blocker, producing two linked draft PRs on GitHub. Written and re-read against their acceptance criteria, but never run end to end: `/bedrock:implement` in ticket mode and in spec mode, setup's new isolation, verify and work-tracking questions, the Orbit work-tracking operations, and the shape of `orbit capabilities --json` for `lease`. Not yet tested: the quiz step in `decompose` run interactively, the Jira and Linear adapters, and `gh` versions without `--parent` (the adapter describes a body-line fallback).
 
 ## License
 

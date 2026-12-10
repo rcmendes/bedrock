@@ -1,0 +1,35 @@
+# Bedrock
+
+A setup layer over Matt Pocock's engineering skills that adds multi-repo workspaces, more issue trackers, and specs broken into one-repo tickets.
+
+## Language
+
+### Implementing
+
+**Ticket mode**:
+Implementing one ticket, or a piece of work from the conversation, directly in one branch.
+_Avoid_: single mode, simple implement
+
+**Spec mode**:
+Implementing a whole spec by orchestrating its tickets, each in ticket mode, across every repo the spec touches.
+_Avoid_: implement-spec, orchestration mode
+
+**Integration branch**:
+The branch in one repo where a spec's finished tickets for that repo are merged; a multi-repo spec has one per repo.
+_Avoid_: feature branch, spec branch
+
+**Frontier**:
+The tickets of a spec whose blockers are all satisfied, so they can start now.
+_Avoid_: ready queue, next tickets
+
+**Isolation**:
+How a workspace keeps tickets apart: a separate worktree per ticket, or a new branch per ticket in one checkout, taken one at a time. Working on the current branch is a one-run override, never an isolation.
+_Avoid_: checkout mode, branch strategy
+
+**Work tracking**:
+Optional tracker features that record a ticket's progress while it is being built (claims, leases, checkpoints, questions to a human); off unless the project's tracker supports them and the user opted in.
+_Avoid_: Orbit extras, lease mode
+
+**Verify command**:
+The one command per repo that proves a change is green (typecheck and tests).
+_Avoid_: test command, CI command
