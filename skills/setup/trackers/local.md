@@ -10,7 +10,7 @@ Access: files only. Nothing to install. Everything lives under `.scratch/<featur
 └── README.md        # generated table of every story and ticket with status
 ```
 
-**Writing `README.md`.** Read it first if it exists; never overwrite it unread. The generated table sits between `<!-- bedrock:table -->` and `<!-- /bedrock:table -->`; rewrite only what is between those markers and keep everything else. If the file exists without the markers, keep its text, append the markers and table at the end, and tell the user. Create the file with the markers only when it does not exist.
+**Writing `README.md`.** Read it first if it exists; never overwrite it unread. The generated table sits between `<!-- bedrock:table -->` and `<!-- /bedrock:table -->`; rewrite only what is between those markers and keep everything else. If the file exists without the markers, keep its text, append the markers and table at the end, and tell the user. Create the file with the markers only when it does not exist. Table columns, in order: `id`, `title`, `type`, `status`, `kind`, `repo`, `parent`; one row per story, then per ticket in file order; leave a cell empty when the field is absent.
 
 Every story and ticket file starts with YAML front matter. The agent edits it directly and keeps the keys in this order.
 

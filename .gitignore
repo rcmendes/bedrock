@@ -1,0 +1,11 @@
+# orbit setup output: local dev tooling, not part of the plugin
+/.orbit/
+/issues/
+/.agents/
+/.codex/
+/.cursor/
+/.devin/
+/.mcp.json
+/AGENTS.md
+/CLAUDE.md
+/opencode.json
