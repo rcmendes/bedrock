@@ -7,13 +7,13 @@ Label rule: before any `--label` or `--add-label`, check that the label exists w
 ## Operations
 
 ### create slice parent
-`gh issue create --repo <github_repo> --title ... --body ...`. Keep the issue number as the parent reference.
+`gh issue create --repo <github_repo> --title ... --body ...`. Keep the issue number as the parent reference. Use `--body-file` for long bodies.
 
 ### create child
-`gh issue create` as above, with the kind label. Attach it to the parent as a sub-issue. Sub-issue support depends on the installed `gh` version: confirm it (`gh issue --help`, `gh --version`) before relying on it. See Fallbacks.
+`gh issue create --parent <n>` with the kind label: it attaches the new issue as a sub-issue (needs a recent `gh`; verified on 2.106). If `gh issue create --help` has no `--parent`, see Fallbacks.
 
 ### link blocker
-Use the native "blocked by" relationship if the installed `gh` supports it. Also add the edge label (`names.edge.<snapshot|merge|release>`) to the blocked issue with `gh issue edit --add-label`. See Fallbacks.
+Use the native relationship: `gh issue create --blocked-by <n>` for a new issue, or `gh issue edit <m> --add-blocked-by <n>` for an existing one (verified on 2.106). If `--help` shows neither flag, see Fallbacks. Also add the edge label (`names.edge.<snapshot|merge|release>`) to the blocked issue with `gh issue edit --add-label`. See Fallbacks.
 
 ### link after
 Add a line `names.after` with `#n` substituted for the earlier issue's number to the body of the later issue (`gh issue edit --body`), keeping the rest of the body.
