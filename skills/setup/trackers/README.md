@@ -7,10 +7,11 @@ Every adapter defines the same operations, so skills never name a tracker: creat
 | Adapter | Access |
 |---|---|
 | `github.md` | `gh` CLI |
+| `gitlab.md` | `glab` CLI |
 | `jira.md` | Atlassian MCP |
 | `linear.md` | Linear MCP |
 | `orbit.md` | `orbit` CLI |
 | `local.md` | files under `.scratch/<feature>/` |
 | `other.md` | the user's own description |
 
-Not ported yet: GitLab.
+The GitLab adapter is written from the `glab` docs and untested.
