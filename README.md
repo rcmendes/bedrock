@@ -31,6 +31,7 @@ claude --plugin-dir /path/to/bedrock
 | `/bedrock:specify` | Turns the conversation into a spec. Each user story is its own file or tracker issue, and the spec holds only links. Adds Threat Model, Non-functional Requirements and Acceptance Criteria sections. |
 | `/bedrock:spec-view` | Shows a spec and its linked stories as one document. Read-only, with an optional generated `spec.full.md`. |
 | `/bedrock:decompose` | Breaks a spec into one-repo tracer-bullet tickets with typed edges (`merge` by default, `snapshot` and `release` only with a reason), human vs agent kinds, and story coverage. |
+| `/bedrock:ship` | Opens the draft PRs for a finished spec or ticket set: one per repo, in merge order from the tickets' blocking edges, with developer-oriented bodies and sibling PRs linked. |
 
 ## What `setup` writes
 
@@ -65,11 +66,11 @@ Skill names carry over where the job is the same (`specify`, `decompose`, `grill
 - GitHub, GitLab, Jira, Linear and Orbit tickets stay where they are. Point the matching adapter at the same repo, project or Board and bedrock reads them. Keep the label and status names the same, or set the adapter's `names` to what your tickets already use.
 - Local-tracker tickets (`<run_dir>/issues/NN-<repo>-<slug>.md`) are a view of kinetic state, not a source of truth, and bedrock's local tracker uses a different layout (`.scratch/<feature>/`, see below). Copy the bodies you still need, or publish them to a real tracker.
 
-**Skills with no bedrock version.** `ship` is planned. `map`, `discover`, `run`, `cleanup`, `catalog-*`, `bare-*`, `doctor`, `status`, `update`, `start`, `ask` and `implement` are dropped: they depend on run directories and state, or something else already does the job (`boot`, `setup`, Pocock's `tdd`, `claude plugin update`).
+**Skills with no bedrock version.** `map`, `discover`, `run`, `cleanup`, `catalog-*`, `bare-*`, `doctor`, `status`, `update`, `start`, `ask` and `implement` are dropped: they depend on run directories and state, or something else already does the job (`boot`, `setup`, Pocock's `tdd`, `claude plugin update`).
 
 ## Status
 
-Version 0.1.0. Tested by running the skills headless against a scratch two-repo workspace and a private GitHub repo. Not yet tested: the quiz step in `decompose` run interactively, the Jira and Linear adapters, and `gh` versions without `--parent` (the adapter describes a body-line fallback).
+Version 0.1.0. Tested by running the skills headless against a scratch two-repo workspace and a private GitHub repo. `ship` was exercised end to end on a scratch two-repo workspace: local tracker, merge edge between repos, a `ships_with` group and an open human-ticket blocker, producing two linked draft PRs on GitHub. Not yet tested: the quiz step in `decompose` run interactively, the Jira and Linear adapters, and `gh` versions without `--parent` (the adapter describes a body-line fallback).
 
 ## License
 
