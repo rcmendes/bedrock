@@ -36,7 +36,7 @@ Adapted from mattpocock/skills (`to-tickets`), MIT License.
 
 ## Ticket content
 
-Local tickets use the front matter in `issue-tracker.md`, plus `delivers: [<story ids>]` (omit when empty) even if that file predates it, (`type: ticket`, `status: todo`, `kind`, `repo`, `spec`, `parent`, `delivers`, `blocked_by`, `after`, `ships_with`, `related`, `touches`, `updated_at`), then the body. Remote tickets carry the same content.
+Local tickets use the front matter in `issue-tracker.md`, plus `delivers: [<story ids>]` (omit when empty) even if that file predates it, (`type: ticket`, `status: todo`, `kind`, `repo`, `spec`, `parent`, `delivers`, `blocked_by`, `after`, `ships_with`, `related`, `touches`, `updated_at`), then the body. Remote tickets carry the same content. When you write or refresh `.scratch/<feature>/README.md`, read it first and follow its rule in `issue-tracker.md`: rewrite only the generated table, never the whole file.
 
 ```md
 ## What to build

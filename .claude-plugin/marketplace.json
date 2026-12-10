@@ -1,0 +1,16 @@
+{
+  "name": "bedrock",
+  "metadata": {
+    "description": "Bedrock: a sturdier setup layer for Matt Pocock's engineering skills"
+  },
+  "owner": {
+    "name": "Rodrigo Mendes"
+  },
+  "plugins": [
+    {
+      "name": "bedrock",
+      "source": "./",
+      "description": "A sturdier setup layer for Matt Pocock's engineering skills: more trackers, multi-repo awareness, configurable doc layout, richer specs and tickets"
+    }
+  ]
+}
