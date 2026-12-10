@@ -54,4 +54,4 @@ Version 0.1.0. Tested by running the skills headless against a scratch two-repo 
 
 ## License
 
-`specify` and `decompose` are adapted from Matt Pocock's `to-spec` and `to-tickets` (MIT License); each says so at the top.
+Bedrock is MIT licensed (see `LICENSE`). `specify` and `decompose` are adapted from Matt Pocock's `to-spec` and `to-tickets` (MIT License); each says so at the top.
