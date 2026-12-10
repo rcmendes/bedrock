@@ -28,6 +28,8 @@ Prompt-driven, not a script: explore, present, confirm, then write. Lead every q
 
 **D. Triage labels.** Only if `triage` is installed: keep the five defaults (`needs-triage`, `needs-info`, `ready-for-agent`, `ready-for-human`, `wontfix`) unless the user says otherwise.
 
+**E. Work tracking.** Offer only when B is `orbit`, `orbit` is on PATH, and `orbit capabilities --json` returns `ok` with `lease` among its capabilities. Otherwise skip this section without a word. Ask once: "Record claims, checkpoints and questions in the tracker while tickets are built? (recommended: yes)". On no, write nothing.
+
 ## 3. Show a draft, let the user edit, then write
 
 ### `docs/agents/layout.md`
@@ -59,10 +61,14 @@ The chosen adapter file from `trackers/`, copied verbatim (every operation and t
 
 Only when D ran.
 
+### `docs/agents/work-tracking.md`
+
+Only when E was accepted. Copy `trackers/<tracker>.work-tracking.md` (`orbit.work-tracking.md`) verbatim, every operation included; skills follow its operations by name (claim, claim in worktree, heartbeat, checkpoint, ask, answer, takeover). Its absence means work tracking is off.
+
 ### Root pointers
 
 - `GLOSSARY-MAP.md` (monorepo or multi-repo): one line per context, with the path to its glossary and ADR folder. Pocock's skills (`domain-modeling` and the others) follow this file to find per-context glossaries and ADR folders, so its paths must match `layout.md` exactly. Tested: they do not reliably follow `domain.md` alone.
 - `.agents/workspace.yaml` (multi-repo): repo names, paths, and one line on each repo's role.
-- An `## Agent skills` block in `CLAUDE.md` if it exists, else `AGENTS.md`; ask before creating either. The block points at the files above, nothing more.
+- An `## Agent skills` block in `CLAUDE.md` if it exists, else `AGENTS.md`; ask before creating either. The block points at the files above, nothing more, including `docs/agents/work-tracking.md` when written.
 
 Never overwrite an existing file without showing the diff first.
