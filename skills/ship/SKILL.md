@@ -63,7 +63,7 @@ git -C <path> diff origin/<base>..<branch> --stat
 git -C <path> diff origin/<base>..<branch>
 ```
 
-Also read the repo's tickets (title, acceptance criteria, comments — evidence of what was verified) and the bodies already written this run, to keep terminology consistent. If the repo has `.github/pull_request_template.md` (or `.gitlab/merge_request_templates/`), keep its extra sections after Description. Write the body (template below) with the `<<RELATED_PRS>>`, `<<DEPENDS_ON>>` and `<<SHIPS_WITH>>` placeholders left in place: PR numbers do not exist yet, and the WARNING alert's "Merge together with" line waits for step 5. The `.placeholders.md` file keeps every marker, including for sections that are empty so far, so the backfill can rebuild them; the posted `.md` drops a section whose placeholder fills empty. Save both to `.scratch/<feature>/pr/<repo>.md` and `<repo>.placeholders.md`.
+Also read the repo's tickets (title, acceptance criteria, comments — evidence of what was verified) and the bodies already written this run, to keep terminology consistent. If the repo has `.github/pull_request_template.md` (or `.gitlab/merge_request_templates/`), keep its extra sections after Description. Write the body (template below) with the `<<RELATED_PRS>>`, `<<DEPENDS_ON>>`, `<<MANUAL_STEPS>>` and `<<SHIPS_WITH>>` placeholders left in place: PR numbers do not exist yet, and the WARNING alert's "Merge together with" line waits for step 5. The `.placeholders.md` file keeps every marker, including for sections that are empty so far, so the backfill can rebuild them; the posted `.md` drops a section whose placeholder fills empty. Save both to `.scratch/<feature>/pr/<repo>.md` and `<repo>.placeholders.md`.
 
 **Review loop before saving.** Re-read the draft as a teammate who has seen neither the diff nor the tickets, fix what fails, and re-read, up to 3 rounds:
 
@@ -115,6 +115,7 @@ Then the merge order with edge types (`api -> web (snapshot)`), every unverified
 | `<<ATTENTION_POINTS>>` | A `> [!WARNING]` alert with merge blockers and temporary pins (only if any), then bullets: `**Risk:**` (one-way or two-way door; blast radius narrow / moderate / wide), what a reviewer or deployer must know, `**Evidence:**` (before vs after, plus the verify command and its result), `**Unverified / gaps:**`. |
 | `<<RELATED_PRS>>` | See below. |
 | `<<DEPENDS_ON>>` | See below. |
+| `<<MANUAL_STEPS>>` | Open human tickets among the shipped set or related to this repo's tickets, one `**Manual steps:**` bullet each: `- <ref> - <title>`. A ticket this repo's tickets are blocked by also goes into the WARNING alert. None: drop the bullet. |
 | `<<SHIPS_WITH>>` | `Merge together with: <org>/<repo>#<n>, ...`, repeated in the WARNING alert. Omitted for a repo in no group. |
 
 A section whose placeholder fills empty is dropped together with its heading. Unknown `<<NAME>>` placeholders stay as they are and are listed in the ship report.
@@ -138,6 +139,7 @@ A section whose placeholder fills empty is dropped together with its heading. Un
 
 #### Attention points
 <<ATTENTION_POINTS>>
+<<MANUAL_STEPS>>
 ```
 
 ### Depends on and Related PRs
@@ -162,7 +164,7 @@ Add one line under Description in every body when there are two or more PRs: "Me
 
 - **For developers, concisely.** No coding details: no lists of files, classes touched or renamed variables; the diff shows that. Name a class or method only when it is an entry point or seam someone must know to follow the flow.
 - **Tickets**: one line per ticket merged into this repo, each reference and title as the tracker adapter's "ticket reference" operation gives it. Do not branch on a named tracker.
-- **Manual steps and Ships with**: data the skill fills, never invented. An open human ticket this repo's tickets are blocked by goes into the WARNING alert as a merge blocker; one that is only related is listed but is not a blocker.
+- **Manual steps**: data the skill fills, never invented. An open human ticket this repo's tickets are blocked by goes into the WARNING alert as a merge blocker; one that is only related is listed under Attention points but is not a blocker.
 - **Attention points**: the alert holds merge blockers only: an upstream PR that must merge first, an open human ticket this repo's tickets are blocked by, an agent ticket of this repo not yet done, and "Merge together with: ..." (from Ships with). Risk: a two-way door can be walked back, a one-way door (destructive or hard to reverse) cannot; the blast radius is the scope of impact. Evidence comes from what was actually run and recorded on the tickets: the command, exit code and test counts, and the failing-then-passing test where a ticket shows one. Never invent counts. Other bullets only when they change how someone reviews, merges or deploys.
 - About 40 lines or fewer excluding the diagram. Bullets over paragraphs. Drop any section that ends up empty; never leave a blank heading.
 - GitHub markdown for readability, not decoration: tables for decisions and related PRs, the alert for merge blockers only, task lists for dependencies, `<org>/<repo>#<n>` shorthand so links autolink, backticks for identifiers. Long evidence goes in `<details><summary>...</summary>`. No headings deeper than `####`.
