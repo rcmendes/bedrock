@@ -25,6 +25,9 @@ Optional. Records a ticket's progress while it is being built, so another agent 
 ### answer
 `orbit answer <key> "<answer>" --by <name>`. Records the reply and lifts the block; the ticket returns to its earlier status. Errors when no question is open. Then `claim` again if the lease lapsed.
 
+### finish
+`orbit done <key> --by <name> --comment "<note>"`. Completes the ticket and releases the claim; run it after the work is merged and the tracker is closed.
+
 ### takeover
 For a ticket whose claim is stale or whose agent is gone.
 1. `orbit show <key> --json`: read the checkpoint (progress, `@<sha>`, next, blocker).
