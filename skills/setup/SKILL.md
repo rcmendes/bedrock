@@ -28,6 +28,8 @@ Prompt-driven, not a script: explore, present, confirm, then write. Lead every q
 
 **D. Triage labels.** Only if `triage` is installed: keep the five defaults (`needs-triage`, `needs-info`, `ready-for-agent`, `ready-for-human`, `wontfix`) unless the user says otherwise.
 
+**E. Isolation and verify command.** Ask: "worktrees (recommended) or new branches?" Say what each does: `worktree` gives every ticket its own `<repo>/.worktrees/<id>` on `ticket/<id>`, so tickets can run side by side; `branch` makes a new `ticket/<id>` branch in the same checkout, so `/bedrock:implement` runs a spec's tickets one at a time per repo. One answer for the whole workspace, default `worktree`. Then, for each context (the repo for `single`), detect its likely verify command and ask the user to confirm or edit it: `package.json` scripts (`test`, or `check`/`lint`/`build` chained with it, using the lockfile's package manager), `Makefile` (`make test` or `make check`), `build.gradle(.kts)` (`./gradlew test`), `Cargo.toml` (`cargo test`), `go.mod` (`go test ./...`), `pyproject.toml` (`pytest`). Show what was found and why. If nothing is found, ask; an empty answer leaves `verify` out.
+
 ## 3. Show a draft, let the user edit, then write
 
 ### `docs/agents/layout.md`
@@ -37,15 +39,21 @@ The machine-readable source of truth. Front matter only matters; keep the prose 
 ```md
 ---
 topology: multi-repo        # single | monorepo | multi-repo
+isolation: worktree         # worktree | branch (question E)
+verify: npm test            # single only: the context's verify command
 glossary: GLOSSARY.md       # path inside each repo/context
 adr: docs/adr/              # path inside each repo/context
 contexts:                   # multi-repo: repos; monorepo: contexts; single: omit
   - name: api
     path: ./api         # relative to the folder holding docs/agents/
+    verify: ./gradlew test
   - name: web
     path: ./web
+    verify: pnpm test
 ---
 ```
+
+`verify` sits at the top level for `single` and on each context otherwise.
 
 ### `docs/agents/domain.md`
 
@@ -64,5 +72,13 @@ Only when D ran.
 - `GLOSSARY-MAP.md` (monorepo or multi-repo): one line per context, with the path to its glossary and ADR folder. Pocock's skills (`domain-modeling` and the others) follow this file to find per-context glossaries and ADR folders, so its paths must match `layout.md` exactly. Tested: they do not reliably follow `domain.md` alone.
 - `.agents/workspace.yaml` (multi-repo): repo names, paths, and one line on each repo's role.
 - An `## Agent skills` block in `CLAUDE.md` if it exists, else `AGENTS.md`; ask before creating either. The block points at the files above, nothing more.
+
+### Isolation extras
+
+- With `worktree`, offer to add `.worktrees/` to each repo's `.gitignore` (creating the file if absent). Show the diff first; skip repos that already ignore it.
+
+### Re-running on an older project
+
+If `layout.md` already exists, ask only what is missing (`isolation`, `verify` per context), then show the diff and add just those keys, leaving the rest of the file untouched. Offer the `.gitignore` entry again if the isolation is `worktree` and it is missing.
 
 Never overwrite an existing file without showing the diff first.
