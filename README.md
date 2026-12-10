@@ -17,6 +17,7 @@ claude --plugin-dir /path/to/bedrock
 | Skill | What it does |
 |---|---|
 | `/bedrock:setup` | Run once per project. Asks the topology (single, monorepo, multi-repo), the issue tracker, and where glossaries and ADRs live, then writes the config the skills read. |
+| `/bedrock:boot` | Read-only. Loads every repo's glossary and ADR folder from `layout.md`, `workspace.yaml` and `GLOSSARY-MAP.md`, and reports where they disagree. |
 | `/bedrock:specify` | Turns the conversation into a spec. Each user story is its own file or tracker issue, and the spec holds only links. Adds Threat Model, Non-functional Requirements and Acceptance Criteria sections. |
 | `/bedrock:spec-view` | Shows a spec and its linked stories as one document. Read-only, with an optional generated `spec.full.md`. |
 | `/bedrock:decompose` | Breaks a spec into one-repo tracer-bullet tickets with typed edges (`merge` by default, `snapshot` and `release` only with a reason), human vs agent kinds, and story coverage. |
