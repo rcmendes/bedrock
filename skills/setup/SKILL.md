@@ -87,4 +87,6 @@ Only when F was accepted. Copy `trackers/<tracker>.work-tracking.md` (`orbit.wor
 
 If `layout.md` already exists, ask only what is missing (`isolation`, `verify` per context), then show the diff and add just those keys, leaving the rest of the file untouched. Offer the `.gitignore` entry again if the isolation is `worktree` and it is missing.
 
+Then refresh the adapter copies, which go stale when bedrock ships a newer adapter. Compare the operations in `docs/agents/issue-tracker.md` (and `docs/agents/work-tracking.md`, if present) with the current `trackers/<tracker>.md` (and `<tracker>.work-tracking.md`) for the tracker recorded there. Where they differ, show the diff and, on the user's yes, replace the operations and Default names block with the adapter's, keeping the project's own settings (`github_repo`, `jira_project`, ...) and any edits the user marks as intentional. If `issue-tracker.md` names a tracker with no adapter, leave it alone.
+
 Never overwrite an existing file without showing the diff first.
