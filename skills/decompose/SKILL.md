@@ -23,10 +23,10 @@ Adapted from mattpocock/skills (`to-tickets`), MIT License.
    - A ticket fits one fresh context window and touches exactly one repo (`layout.md` names them).
    - Prefactoring comes first.
    - Every ticket has a `parent` story (its main one), except pure prefactoring. A ticket that also completes other stories lists them in `delivers`; don't split a ticket to give each story its own.
-3. **Give each ticket its edges**, each with a type:
-   - `snapshot`: downstream may start once upstream has a built, pinned snapshot.
-   - `merge`: downstream waits for the upstream merge. Default within one repo.
-   - `release`: downstream waits for a released version. Say why in the ticket.
+3. **Give each ticket its edges**, each with a type. **Default to `merge`**, in one repo or across repos; use another type only when its condition holds and you can say why in the ticket:
+   - `merge` (default): downstream waits for the upstream merge.
+   - `snapshot`: downstream may start from a built, pinned pre-release of upstream. Use only when the upstream repo publishes snapshot builds and the downstream repo pins them (ask the user or read the repo's build and release setup). "Different repo" alone is not a reason.
+   - `release`: downstream needs a released, versioned artifact (a published package or image). Use only when the downstream cannot work against an unreleased build. "Web calls the API" is not a reason.
 
    Soft links only where they apply: `after` (do later if cheap; not a blocker), `ships_with` (a group whose PRs must merge together), `related` (read together, no order). A ticket with no blockers can start now.
 4. **Give each ticket a kind**: `agent` (an implementer can do it) or `human` (credentials, an infra apply, manual config, a decision, a console click). Give every human ticket a one-line reason and a checklist of the manual steps.
@@ -52,7 +52,7 @@ Set `touches` only when you know the expected paths (relative to the ticket's re
 ## Self-check before publishing
 
 - No cycles: following `blocked_by` from any ticket never returns to it.
-- Every `blocked_by` id exists; every edge type is `snapshot`, `merge` or `release`.
+- Every `blocked_by` id exists; every edge type is `snapshot`, `merge` or `release`. Every `snapshot` or `release` edge has its reason written in the ticket.
 - Every agent ticket has a `repo` from `layout.md`; every human ticket has a checklist.
 - For each story file, its id appears on a `parent:` line or in a `delivers:` list of some ticket, in the front matter. Prose like "this also delivers US-04" does not count. List each story with the ticket that covers it, and fix any that has none.
 - A ticket that needs something another ticket builds (an endpoint, a client method, an event, a schema) is blocked by it, directly or through others. Check this one by reading: nothing else will.
