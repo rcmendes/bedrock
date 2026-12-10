@@ -30,6 +30,8 @@ Prompt-driven, not a script: explore, present, confirm, then write. Lead every q
 
 **E. Isolation and verify command.** Ask: "worktrees (recommended) or new branches?" Say what each does: `worktree` gives every ticket its own `<repo>/.worktrees/<id>` on `ticket/<id>`, so tickets can run side by side; `branch` makes a new `ticket/<id>` branch in the same checkout, so `/bedrock:implement` runs a spec's tickets one at a time per repo. One answer for the whole workspace, default `worktree`. Then, for each context (the repo for `single`), detect its likely verify command and ask the user to confirm or edit it: `package.json` scripts (`test`, or `check`/`lint`/`build` chained with it, using the lockfile's package manager), `Makefile` (`make test` or `make check`), `build.gradle(.kts)` (`./gradlew test`), `Cargo.toml` (`cargo test`), `go.mod` (`go test ./...`), `pyproject.toml` (`pytest`). Show what was found and why. If nothing is found, ask; an empty answer leaves `verify` out.
 
+**F. Work tracking.** Offer only when B is `orbit`, `orbit` is on PATH, and `orbit capabilities --json` returns `ok` with `lease` among its capabilities. Otherwise skip this section without a word. Ask once: "Record claims, checkpoints and questions in the tracker while tickets are built? (recommended: yes)". On no, write nothing.
+
 ## 3. Show a draft, let the user edit, then write
 
 ### `docs/agents/layout.md`
@@ -67,11 +69,15 @@ The chosen adapter file from `trackers/`, copied verbatim (every operation and t
 
 Only when D ran.
 
+### `docs/agents/work-tracking.md`
+
+Only when E was accepted. Copy `trackers/<tracker>.work-tracking.md` (`orbit.work-tracking.md`) verbatim, every operation included; skills follow its operations by name (claim, claim in worktree, heartbeat, checkpoint, ask, answer, takeover). Its absence means work tracking is off.
+
 ### Root pointers
 
 - `GLOSSARY-MAP.md` (monorepo or multi-repo): one line per context, with the path to its glossary and ADR folder. Pocock's skills (`domain-modeling` and the others) follow this file to find per-context glossaries and ADR folders, so its paths must match `layout.md` exactly. Tested: they do not reliably follow `domain.md` alone.
 - `.agents/workspace.yaml` (multi-repo): repo names, paths, and one line on each repo's role.
-- An `## Agent skills` block in `CLAUDE.md` if it exists, else `AGENTS.md`; ask before creating either. The block points at the files above, nothing more.
+- An `## Agent skills` block in `CLAUDE.md` if it exists, else `AGENTS.md`; ask before creating either. The block points at the files above, nothing more, including `docs/agents/work-tracking.md` when written.
 
 ### Isolation extras
 
