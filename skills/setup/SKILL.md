@@ -22,7 +22,7 @@ Prompt-driven, not a script: explore, present, confirm, then write. Lead every q
 
 **A. Topology.** `single`, `monorepo` or `multi-repo`. Recommend what exploration found. For `multi-repo`, list the repos found and confirm each one's name and path.
 
-**B. Issue tracker.** `github`, `gitlab`, `jira`, `linear`, `orbit`, `local`, `other`. Recommend from the remote. For `other`, ask for a one-paragraph description of how to create, read and link issues. The adapters ship in the `trackers/` folder next to this SKILL.md (`github`, `jira`, `linear`, `orbit`, `local`, `other`): read the chosen one there. For a tracker with no adapter (`gitlab`), say so and treat it as `other`.
+**B. Issue tracker.** `github`, `gitlab`, `jira`, `linear`, `orbit`, `local`, `other`. Recommend from the remote. For `other`, ask for a one-paragraph description of how to create, read and link issues. The adapters ship in the `trackers/` folder next to this SKILL.md (`github`, `gitlab`, `jira`, `linear`, `orbit`, `local`, `other`): read the chosen one there. For a tracker with no adapter, say so and treat it as `other`.
 
 **C. Doc locations.** Defaults: glossary `GLOSSARY.md`, ADRs `docs/adr/`, relative to each repo root (multi-repo) or the root (single, monorepo). Let the user change either. In a monorepo ask whether contexts get their own glossary and ADR folder.
 
