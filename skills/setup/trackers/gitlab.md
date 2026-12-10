@@ -10,10 +10,10 @@ Label rule: GitLab creates a missing label on the fly when you pass `--label`. B
 `glab issue create --repo <gitlab_project> --title ... --description ... --yes`. Keep the issue number (`iid`) as the parent reference. Use `--description-file` for long bodies.
 
 ### create child
-`glab work-items create --repo <gitlab_project> --type task --title ... --description-file ... --parent <n>` with the kind label: it attaches the new item as a child of the parent (experimental command; needs a recent `glab`). If `glab work-items create --help` has no `--parent`, or the parent cannot hold a child, see Fallbacks.
+`glab work-items create --repo <gitlab_project> --type task --title ... --description-file ... --parent <n>`: it attaches the new item as a child of the parent (experimental command; verified on glab 1.138). It has no `--label` flag, so add the kind label afterwards with `glab issue update <child> --label`. If `glab work-items create --help` has no `--parent`, or the parent cannot hold a child, see Fallbacks.
 
 ### link blocker
-Use the native relationship: `glab api --method POST "projects/<url-encoded gitlab_project>/issues/<m>/links" -f target_project_id=<id> -f target_issue_iid=<n> -f link_type=is_blocked_by`, where `m` is the blocked issue and `n` the blocker. `blocks` links need GitLab Premium; on Free the API refuses them, so see Fallbacks. Also add the edge label (`names.edge.<snapshot|merge|release>`) to the blocked issue with `glab issue update <m> --label`.
+Use the native relationship: `glab api --method POST "projects/<url-encoded gitlab_project>/issues/<m>/links" -f target_project_id=<id> -f target_issue_iid=<n> -f link_type=is_blocked_by`, where `m` is the blocked issue and `n` the blocker. `blocks` links need GitLab Premium; on Free the API refuses them with `403 Blocked issues not available for current license` (verified on gitlab.com Free), so see Fallbacks. Also add the edge label (`names.edge.<snapshot|merge|release>`) to the blocked issue with `glab issue update <m> --label`.
 
 ### link after
 Add a line `names.after` with `#n` substituted for the earlier issue's number to the description of the later issue (`glab issue update <m> --description`), keeping the rest of the description (read it with `glab issue view` first).
