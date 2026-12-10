@@ -10,7 +10,7 @@ Build one piece of work, test-first, in its own worktree or branch.
 
 Adapted from mattpocock/skills (`implement`), MIT License.
 
-Two modes: ticket mode (sections 1-5) builds one ticket; spec mode (section 6) orchestrates a whole spec across its tickets and repos. Work tracking is added by a later ticket, ISSUES-34.
+Two modes: ticket mode (sections 1-5) builds one ticket; spec mode (section 6) orchestrates a whole spec across its tickets and repos. When `docs/agents/work-tracking.md` exists, both modes also follow section 7; when it is absent, ignore section 7 entirely.
 
 ## Read first
 
@@ -81,3 +81,13 @@ A spec reference (not a ticket) is the input. The goal: every ticket done, merge
 7. **Review and PRs.** When all tickets are done, once per repo run `code-review` (Skill tool) against its integration branch, fix findings in one implementer subagent, then open one draft PR per repo with the `pr` skill, and link them as `/bedrock:ship` does: each PR lists the others under "Related PRs". Drafts only; never merge or mark ready. Pushing needs the user's go-ahead.
 8. **Clean up.** In the repo that owns each, remove its worktree (`git -C <repo> worktree remove .worktrees/<id>`) and delete the `ticket/<id>` branch once merged. Keep the integration branches (the PRs use them).
 9. **Summary.** Per repo: integration branch, PR URL, tickets merged. Then tickets waiting on the user, tickets not done and why, and any unmet acceptance criteria.
+
+## 7. Work tracking
+
+Only when `docs/agents/work-tracking.md` exists; otherwise nothing here applies. Use its operations by name, with one agent identity `<name>` for the whole run (in spec mode, the dispatcher gives each implementer its own).
+
+- **Claim and heartbeat (ticket mode).** Claim before any work, replacing the manual isolation in section 2. Under `isolation: worktree` use "claim in worktree" (same `.worktrees/<id>` path and `ticket/<id>` branch; add the base ref from section 2 when there is one, such as the integration branch); under `branch` use "claim", and git creates the branch as in section 2. A refused claim is reported, not forced. Run "heartbeat" between steps of long work.
+- **Checkpoint.** After each tdd cycle: commit first, then "checkpoint" with progress ending `@<sha>` of that commit and the next action.
+- **Blocked.** An implementer that cannot proceed (what the ticket, spec, glossary and ADRs cannot settle) records a "checkpoint" with the blocker, makes one "ask", stops work, and reports `blocked: <id>`.
+- **Spec mode.** A `blocked: <id>` ticket does not stop the rest of the frontier. Surface every open ask at each checkpoint, and do not finish or open PRs while one is open. Once the user answers (the "answer" operation), dispatch the next implementer on that ticket with a "takeover" and "checkpoint" with the blocker cleared. Treat any stale claim found at step 1 as a "takeover" too, never as a fresh claim.
+- **Failure.** If any work-tracking call fails, switch work tracking off for the rest of the run, say so once, and continue with plain section 2 isolation and the issue-tracker operations. Do not retry it.
