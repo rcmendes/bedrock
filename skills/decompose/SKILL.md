@@ -1,0 +1,62 @@
+---
+name: decompose
+description: "Break a spec and its user stories into tracer-bullet tickets, one repo per ticket, each declaring typed blocking edges, and publish them to the project's issue tracker."
+disable-model-invocation: true
+---
+
+# Decompose
+
+Break a spec into **tickets**: tracer-bullet vertical slices, each in one repo, each declaring the tickets that block it. A story is what the user gets; a ticket is what one agent builds in one repo, so a story that spans repos becomes several tickets.
+
+Adapted from mattpocock/skills (`to-tickets`), MIT License.
+
+## Read first
+
+- `docs/agents/layout.md`, `docs/agents/domain.md`, `docs/agents/issue-tracker.md`. If one is missing, tell the user to run `/bedrock:setup` and stop.
+- The spec and every story it links. Use `/bedrock:spec-view` to read them as one document. With no spec (a plain conversation or a bare issue), work from that and say so.
+
+## Process
+
+1. **Explore** the code in every repo the stories touch, if you haven't. Use the glossary vocabulary in titles and bodies, and respect ADRs in the area. Look for prefactoring: "make the change easy, then make the easy change."
+2. **Draft the tickets** with these rules:
+   - Each ticket cuts a narrow but COMPLETE path through every layer of its repo (schema, API, UI, tests): vertical, not a layer. A completed ticket is verifiable on its own.
+   - A ticket fits one fresh context window and touches exactly one repo (`layout.md` names them).
+   - Prefactoring comes first.
+   - Every ticket has a `parent` story (its main one), except pure prefactoring. A ticket that also completes other stories lists them in `delivers`; don't split a ticket to give each story its own.
+3. **Give each ticket its edges**, each with a type:
+   - `snapshot`: downstream may start once upstream has a built, pinned snapshot.
+   - `merge`: downstream waits for the upstream merge. Default within one repo.
+   - `release`: downstream waits for a released version. Say why in the ticket.
+
+   Soft links only where they apply: `after` (do later if cheap; not a blocker), `ships_with` (a group whose PRs must merge together), `related` (read together, no order). A ticket with no blockers can start now.
+4. **Give each ticket a kind**: `agent` (an implementer can do it) or `human` (credentials, an infra apply, manual config, a decision, a console click). Give every human ticket a one-line reason and a checklist of the manual steps.
+5. **Wide refactors are the exception to vertical slicing.** One mechanical change (rename a column, retype a shared symbol) whose blast radius fans across the code can't land green as one slice. Sequence it as expand, migrate in batches sized by blast radius (each blocked by the expand), then contract (blocked by every batch).
+6. **Quiz the user.** Present a numbered list: title, kind, repo, parent story, `blocked_by` with edge types, and what it delivers end to end. Ask: is the granularity right, does each ticket depend only on tickets that gate it, should any be merged or split. Iterate until they approve.
+7. **Publish** through the operations in `issue-tracker.md`, blockers first so edges can reference real ids.
+
+## Ticket content
+
+Local tickets use the front matter in `issue-tracker.md` (`type: ticket`, `status: todo`, `kind`, `repo`, `spec`, `parent`, `delivers`, `blocked_by`, `after`, `ships_with`, `related`, `touches`, `updated_at`), then the body. Remote tickets carry the same content.
+
+```md
+## What to build
+The end-to-end behaviour this ticket makes work, from the user's perspective, not a layer list.
+
+## Acceptance criteria
+- [ ] Criterion 1
+- [ ] Criterion 2
+```
+
+Set `touches` only when you know the expected paths (relative to the ticket's repo; a directory covers its children). Keep paths and code snippets out of the body; they go stale. Exception: a prototype's decision-rich snippet (state machine, schema, type shape), noted as coming from a prototype.
+
+## Self-check before publishing
+
+- No cycles: following `blocked_by` from any ticket never returns to it.
+- Every `blocked_by` id exists; every edge type is `snapshot`, `merge` or `release`.
+- Every agent ticket has a `repo` from `layout.md`; every human ticket has a checklist.
+- Every story appears as a `parent` or in a `delivers` list, so none is left unbuilt.
+- A ticket that needs something another ticket builds (an endpoint, a client method, an event, a schema) is blocked by it, directly or through others. Check this one by reading: nothing else will.
+
+## Publish
+
+After publishing, list the tickets in a buildable order (blockers first), each with its repo and edges. Do not close or modify the spec or any story.
