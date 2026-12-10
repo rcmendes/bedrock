@@ -9,7 +9,7 @@ A spec made by `/bedrock:specify` holds only links to its stories. This skill re
 
 ## Steps
 
-1. Find the spec. Use the reference the user gave. Otherwise, with a local tracker, the only `.scratch/*/spec.md`; when there are several, list them and ask. Read `docs/agents/issue-tracker.md` and its adapter to know how to fetch.
+1. Find the spec. Use the reference the user gave. Otherwise, with a local tracker, the only `.scratch/*/spec.md`; when there are several, list them and ask. Read `docs/agents/issue-tracker.md` to know how to fetch.
 2. Read the spec. Its `## User Stories` section is a list of links, in order.
 3. Fetch each linked story, in that order: read the file (local) or use the adapter's "fetch" (remote).
 4. Build the document: the spec as written, with each link in `## User Stories` replaced by the story's heading and body, in the same order. For each story, keep its id, `status` and `repo` as one line under the heading when they exist (local: from the front matter; remote: from the issue). Leave every other section of the spec untouched.

@@ -22,7 +22,7 @@ Prompt-driven, not a script: explore, present, confirm, then write. Lead every q
 
 **A. Topology.** `single`, `monorepo` or `multi-repo`. Recommend what exploration found. For `multi-repo`, list the repos found and confirm each one's name and path.
 
-**B. Issue tracker.** `github`, `gitlab`, `jira`, `linear`, `orbit`, `local`, `other`. Recommend from the remote. For `other`, ask for a one-paragraph description of how to create, read and link issues. Use the adapter text from `trackers/<name>.md` when this plugin ships one, else record the choice and the CLI or MCP it needs.
+**B. Issue tracker.** `github`, `gitlab`, `jira`, `linear`, `orbit`, `local`, `other`. Recommend from the remote. For `other`, ask for a one-paragraph description of how to create, read and link issues. The adapters ship in the `trackers/` folder next to this SKILL.md (`github`, `jira`, `linear`, `local`, `other`): read the chosen one there. For a tracker with no adapter (`gitlab`, `orbit`), say so and treat it as `other`.
 
 **C. Doc locations.** Defaults: glossary `GLOSSARY.md`, ADRs `docs/adr/`, relative to each repo root (multi-repo) or the root (single, monorepo). Let the user change either. In a monorepo ask whether contexts get their own glossary and ADR folder.
 
@@ -41,9 +41,9 @@ glossary: GLOSSARY.md       # path inside each repo/context
 adr: docs/adr/              # path inside each repo/context
 contexts:                   # multi-repo: repos; monorepo: contexts; single: omit
   - name: api
-    path: ../api
+    path: ./api         # relative to the folder holding docs/agents/
   - name: web
-    path: ../web
+    path: ./web
 ---
 ```
 
@@ -53,7 +53,7 @@ Pocock's consumer rules, with the real paths filled in from `layout.md`: what to
 
 ### `docs/agents/issue-tracker.md`
 
-The chosen tracker's operations (create, read, link blocker, comment, close), plus the local ticket path when the tracker is `local`.
+The chosen adapter file from `trackers/`, copied verbatim (every operation and the Default names block), preceded by its settings (for example `github_repo`). Never write a shorter summary or invent operations: later skills follow these operations by name.
 
 ### `docs/agents/triage-labels.md`
 

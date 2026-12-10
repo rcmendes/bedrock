@@ -14,7 +14,7 @@ Adapted from mattpocock/skills (`to-spec`), MIT License.
 
 - `docs/agents/layout.md`: topology, glossary and ADR paths, the repos. If missing, tell the user to run `/bedrock:setup` and stop.
 - `docs/agents/domain.md`: which glossaries and ADRs to read. Use their vocabulary in the spec and respect the ADRs in the area.
-- `docs/agents/issue-tracker.md` and the adapter it names (`trackers/<name>.md`): how to create, link and fetch issues. Follow its operations by name.
+- `docs/agents/issue-tracker.md`: the tracker's settings and operations (create, link, fetch). Follow them by name.
 
 ## Process
 
@@ -28,8 +28,10 @@ Adapted from mattpocock/skills (`to-spec`), MIT License.
 
 Each user story is its own artifact. The spec holds only a pointer to it, so a story can be edited, linked, assigned and tracked on its own.
 
-- **Local tracker:** `.scratch/<feature>/stories/US-NN-<slug>.md`, numbered from `01`, with the front matter from `trackers/local.md` (`type: story`, `spec: <feature>`).
+- **Local tracker:** `.scratch/<feature>/stories/US-NN-<slug>.md`, numbered from `01`, with the front matter defined in `issue-tracker.md` (`type: story`, `spec: <feature>`).
 - **Remote tracker:** one issue per story, created as a child of the spec issue (adapter: "create child"). The pointer is the issue reference.
+
+Local story front matter sets `type: story`, `status: todo`, `spec`, and `repo` (the repo whose behaviour the story changes; multi-repo only; a story spanning two repos is split into one per repo). `spec-view` shows `repo` from it, so never leave it only in the notes.
 
 A story file or issue:
 
@@ -96,4 +98,4 @@ Rules for the body:
 
 ## Publish
 
-Follow the tracker adapter: "create slice parent" for the spec, "create child" for each story, then report the spec reference and each story reference. Do not close or modify any pre-existing parent issue.
+Follow the operations in `issue-tracker.md`: "create slice parent" for the spec, "create child" for each story, then report the spec reference and each story reference. Do not close or modify any pre-existing parent issue.
