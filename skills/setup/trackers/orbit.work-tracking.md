@@ -23,7 +23,7 @@ Optional. Records a ticket's progress while it is being built, so another agent 
 `orbit ask <key> "<question>" --by <name>`. Blocks the ticket until a human answers, so stop work on it and say so. Ask only what the ticket, spec, glossary and ADRs cannot settle.
 
 ### answer
-`orbit answer <key> "<answer>" --by <name>`. Records the reply and lifts the block; the ticket returns to its earlier status. Errors when no question is open. Then `claim` again if the lease lapsed.
+`orbit answer <key> "<answer>" --by <name>`. Records the reply and lifts the block; the ticket returns to its earlier status. Errors when no question is open. Then `claim` again if the lease merely lapsed; use `takeover` only when someone else holds it or it is stale.
 
 ### finish
 `orbit done <key> --by <name> --comment "<note>"`. Completes the ticket and releases the claim; run it after the work is merged and the tracker is closed.
