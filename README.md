@@ -55,7 +55,17 @@ Files under `.scratch/<feature>/`: `spec.md`, `stories/US-NN-*.md`, `issues/NN-*
 
 ## Coming from kinetic
 
-Skill names carry over where the job is the same (`specify`, `decompose`, `setup`), but bedrock has no CLI, run directories, state files or gates. Existing kinetic runs and projects do not migrate. Kinetic skills with no bedrock equivalent yet (`grill`, `map`, `ship`, `discover`, `run`, `cleanup`, `catalog-*`) are not available here.
+Skill names carry over where the job is the same (`specify`, `decompose`, `grill`, `setup`), but bedrock has no CLI, run directories, state files or gates. Nothing migrates automatically; here is what to do with each piece.
+
+**Open runs.** Finish them in kinetic, or stop where they are. Bedrock cannot read `runs/<run-id>/` or its `.kinetic/state.json`. To continue the work in bedrock, take the spec and the open tickets (see below) and run `/bedrock:decompose` on the spec, or start from the tickets that are already in your tracker.
+
+**Project config.** `<project>/.kinetic/config.json` and any repo-root `.kinetic.json` are not read. Run `/bedrock:setup` once per project instead: it asks for topology, tracker and doc locations and writes `docs/agents/`. Carry over by hand the tracker choice and its settings (for example the GitHub repo or Jira project), the label and status names (`names`), and each repo's path. Verify and setup commands and `pr_template` have no bedrock equivalent.
+
+**Tickets.**
+- GitHub, GitLab, Jira, Linear and Orbit tickets stay where they are. Point the matching adapter at the same repo, project or Board and bedrock reads them. Keep the label and status names the same, or set the adapter's `names` to what your tickets already use.
+- Local-tracker tickets (`<run_dir>/issues/NN-<repo>-<slug>.md`) are a view of kinetic state, not a source of truth, and bedrock's local tracker uses a different layout (`.scratch/<feature>/`, see below). Copy the bodies you still need, or publish them to a real tracker.
+
+**Skills with no bedrock version.** `ship` is planned. `map`, `discover`, `run`, `cleanup`, `catalog-*`, `bare-*`, `doctor`, `status`, `update`, `start`, `ask` and `implement` are dropped: they depend on run directories and state, or something else already does the job (`boot`, `setup`, Pocock's `tdd`, `claude plugin update`).
 
 ## Status
 
