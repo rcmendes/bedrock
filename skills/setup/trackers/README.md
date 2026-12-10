@@ -16,4 +16,4 @@ Every adapter defines the same operations, so skills never name a tracker: creat
 
 The GitLab adapter is written from the `glab` docs and untested.
 
-A tracker that supports work tracking may also ship `<tracker>.work-tracking.md` (today only `orbit.work-tracking.md`). Setup copies it to `docs/agents/work-tracking.md` when the user opts in. Its operations: claim, claim in worktree, heartbeat, checkpoint, ask, answer, takeover.
+A tracker that supports work tracking may also ship `<tracker>.work-tracking.md` (today only `orbit.work-tracking.md`). Setup copies it to `docs/agents/work-tracking.md` when the user opts in. Its operations: claim, claim in worktree, heartbeat, checkpoint, ask, answer, finish, takeover.
