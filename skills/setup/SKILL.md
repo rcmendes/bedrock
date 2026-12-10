@@ -1,0 +1,68 @@
+---
+name: setup
+description: "Configure a repo or multi-repo workspace for bedrock and Matt Pocock's engineering skills: issue tracker, where GLOSSARY and ADRs live, and how repos relate. Run once before first use."
+disable-model-invocation: true
+---
+
+# Bedrock setup
+
+Writes the per-project configuration the engineering skills read. It keeps Pocock's file names (`docs/agents/issue-tracker.md`, `docs/agents/domain.md`) so his skills keep working, and adds `docs/agents/layout.md` and, for several repos, `.agents/workspace.yaml`.
+
+Prompt-driven, not a script: explore, present, confirm, then write. Lead every question with the recommended answer. Skip a question when exploration already settled it.
+
+## 1. Explore (read-only)
+
+- Topology: is the current folder a git repo, a folder holding several repos (child folders with `.git`), or a monorepo (`pnpm-workspace.yaml`, `workspaces` in `package.json`, `packages/*`)?
+- `git remote -v`: GitHub, GitLab, or other.
+- `CLAUDE.md` / `AGENTS.md`, and any existing `## Agent skills` block.
+- Existing `GLOSSARY.md`, `GLOSSARY-MAP.md`, `docs/adr/`, `docs/agents/`, `.agents/`.
+- Is Pocock's `triage` skill installed? It decides whether triage labels are asked at all.
+
+## 2. Ask, one section at a time
+
+**A. Topology.** `single`, `monorepo` or `multi-repo`. Recommend what exploration found. For `multi-repo`, list the repos found and confirm each one's name and path.
+
+**B. Issue tracker.** `github`, `gitlab`, `jira`, `linear`, `orbit`, `local`, `other`. Recommend from the remote. For `other`, ask for a one-paragraph description of how to create, read and link issues. Use the adapter text from `trackers/<name>.md` when this plugin ships one, else record the choice and the CLI or MCP it needs.
+
+**C. Doc locations.** Defaults: glossary `GLOSSARY.md`, ADRs `docs/adr/`, relative to each repo root (multi-repo) or the root (single, monorepo). Let the user change either. In a monorepo ask whether contexts get their own glossary and ADR folder.
+
+**D. Triage labels.** Only if `triage` is installed: keep the five defaults (`needs-triage`, `needs-info`, `ready-for-agent`, `ready-for-human`, `wontfix`) unless the user says otherwise.
+
+## 3. Show a draft, let the user edit, then write
+
+### `docs/agents/layout.md`
+
+The machine-readable source of truth. Front matter only matters; keep the prose to one line.
+
+```md
+---
+topology: multi-repo        # single | monorepo | multi-repo
+glossary: GLOSSARY.md       # path inside each repo/context
+adr: docs/adr/              # path inside each repo/context
+contexts:                   # multi-repo: repos; monorepo: contexts; single: omit
+  - name: api
+    path: ../api
+  - name: web
+    path: ../web
+---
+```
+
+### `docs/agents/domain.md`
+
+Pocock's consumer rules, with the real paths filled in from `layout.md`: what to read before exploring (every glossary and ADR folder that touches the area), and "if a file is missing, proceed silently". Multi-repo: state that each repo has its own glossary and ADRs and the agent reads those of every repo the work touches.
+
+### `docs/agents/issue-tracker.md`
+
+The chosen tracker's operations (create, read, link blocker, comment, close), plus the local ticket path when the tracker is `local`.
+
+### `docs/agents/triage-labels.md`
+
+Only when D ran.
+
+### Root pointers
+
+- `GLOSSARY-MAP.md` (monorepo or multi-repo): one line per context, with the path to its glossary and ADR folder.
+- `.agents/workspace.yaml` (multi-repo): repo names, paths, and one line on each repo's role.
+- An `## Agent skills` block in `CLAUDE.md` if it exists, else `AGENTS.md`; ask before creating either. The block points at the files above, nothing more.
+
+Never overwrite an existing file without showing the diff first.

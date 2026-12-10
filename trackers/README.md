@@ -1,0 +1,15 @@
+# Tracker adapters
+
+One file per tracker. `bedrock:setup` copies the chosen adapter's operations into the project's `docs/agents/issue-tracker.md` and records its settings there (for example `github_repo`, or `jira_project`).
+
+Every adapter defines the same operations, so skills never name a tracker: create slice parent, create child, link blocker, link after, link ships-with, link related, set kind, move status, assign to user, fetch, comment, ticket reference. Label and status names come from the adapter's "Default names" block.
+
+| Adapter | Access |
+|---|---|
+| `github.md` | `gh` CLI |
+| `jira.md` | Atlassian MCP |
+| `linear.md` | Linear MCP |
+| `local.md` | files under `.scratch/<feature>/` |
+| `other.md` | the user's own description |
+
+Not ported yet: GitLab and Orbit. Orbit's kinetic adapter is built on kinetic's run state and needs rewriting, not copying.
