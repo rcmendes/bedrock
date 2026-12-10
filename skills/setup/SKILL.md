@@ -61,7 +61,7 @@ Only when D ran.
 
 ### Root pointers
 
-- `GLOSSARY-MAP.md` (monorepo or multi-repo): one line per context, with the path to its glossary and ADR folder.
+- `GLOSSARY-MAP.md` (monorepo or multi-repo): one line per context, with the path to its glossary and ADR folder. Pocock's skills (`domain-modeling` and the others) follow this file to find per-context glossaries and ADR folders, so its paths must match `layout.md` exactly. Tested: they do not reliably follow `domain.md` alone.
 - `.agents/workspace.yaml` (multi-repo): repo names, paths, and one line on each repo's role.
 - An `## Agent skills` block in `CLAUDE.md` if it exists, else `AGENTS.md`; ask before creating either. The block points at the files above, nothing more.
 
