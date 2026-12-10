@@ -36,7 +36,7 @@ Adapted from mattpocock/skills (`to-tickets`), MIT License.
 
 ## Ticket content
 
-Local tickets use the front matter in `issue-tracker.md` (`type: ticket`, `status: todo`, `kind`, `repo`, `spec`, `parent`, `delivers`, `blocked_by`, `after`, `ships_with`, `related`, `touches`, `updated_at`), then the body. Remote tickets carry the same content.
+Local tickets use the front matter in `issue-tracker.md`, plus `delivers: [<story ids>]` (omit when empty) even if that file predates it, (`type: ticket`, `status: todo`, `kind`, `repo`, `spec`, `parent`, `delivers`, `blocked_by`, `after`, `ships_with`, `related`, `touches`, `updated_at`), then the body. Remote tickets carry the same content.
 
 ```md
 ## What to build
@@ -54,7 +54,7 @@ Set `touches` only when you know the expected paths (relative to the ticket's re
 - No cycles: following `blocked_by` from any ticket never returns to it.
 - Every `blocked_by` id exists; every edge type is `snapshot`, `merge` or `release`.
 - Every agent ticket has a `repo` from `layout.md`; every human ticket has a checklist.
-- Every story appears as a `parent` or in a `delivers` list, so none is left unbuilt.
+- For each story file, its id appears on a `parent:` line or in a `delivers:` list of some ticket, in the front matter. Prose like "this also delivers US-04" does not count. List each story with the ticket that covers it, and fix any that has none.
 - A ticket that needs something another ticket builds (an endpoint, a client method, an event, a schema) is blocked by it, directly or through others. Check this one by reading: nothing else will.
 
 ## Publish
