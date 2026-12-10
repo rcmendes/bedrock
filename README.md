@@ -47,7 +47,7 @@ CLAUDE.md or AGENTS.md         an "## Agent skills" block pointing at the above
 
 ## Trackers
 
-GitHub (`gh`), Jira (Atlassian MCP), Linear (Linear MCP), local files, and `other` (you describe it). Each adapter lives in `skills/setup/trackers/` and defines the same operations, so skills never name a tracker. Tested on GitHub (native sub-issues and `--blocked-by`) and local; Jira and Linear are ported from kinetic and not yet tested here. GitLab and Orbit are not ported.
+GitHub (`gh`), Jira (Atlassian MCP), Linear (Linear MCP), Orbit (`orbit` CLI), local files, and `other` (you describe it). Each adapter lives in `skills/setup/trackers/` and defines the same operations, so skills never name a tracker. Tested on GitHub (native sub-issues and `--blocked-by`) and local; Jira and Linear are ported from kinetic and not yet tested here. Orbit is tested on a scratch Board. GitLab is not ported.
 
 ## The local tracker
 
