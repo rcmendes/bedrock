@@ -16,15 +16,15 @@ Every story and ticket file starts with YAML front matter. The agent edits it di
 
 ```yaml
 ---
-id: 01-export-endpoint     # file name without extension
+id: 01-export-endpoint     # ticket: file name without extension; story: its number, e.g. US-01
 title: Export endpoint
 type: ticket               # story | ticket
 status: todo               # todo | running | blocked | done | merged
 kind: agent                # agent | human
 repo: api                  # name from docs/agents/layout.md; omit for a human ticket with no repo
 spec: export-statements    # the feature folder
-parent: US-01-download-csv # main story this ticket delivers; omit for a story
-delivers: []               # other story ids this ticket also completes
+parent: US-01              # story id (front-matter id, not the file name) of the main story; omit for a story
+delivers: []               # other story ids (US-NN) this ticket also completes
 blocked_by: []             # list of {id, type}; type is snapshot | merge | release
 after: []                  # soft precedence, ids
 ships_with: ""             # group name; tickets that must merge together
@@ -74,7 +74,7 @@ Read the file. To list work, scan `issues/*.md` front matter.
 Append a line under a `## Comments` heading at the end of the file.
 
 ### ticket reference
-The id: the file name without extension, for example `01-export-endpoint`.
+The id: for a ticket, the file name without extension (`01-export-endpoint`); for a story, its number (`US-01`, from `US-01-<slug>.md`). `parent` and `delivers` use the story id.
 
 ## Default names
 

@@ -13,6 +13,7 @@ Adapted from mattpocock/skills (`to-tickets`), MIT License.
 ## Read first
 
 - `docs/agents/layout.md`, `docs/agents/domain.md`, `docs/agents/issue-tracker.md`. If one is missing, tell the user to run `/bedrock:setup` and stop.
+- The stories folder, listed explicitly (`ls .scratch/<feature>/stories/` for the local tracker; the tracker's fetch otherwise), never through one search tool. Do not claim there are no stories until the listing is empty.
 - The spec and every story it links. Use `/bedrock:spec-view` to read them as one document. With no spec (a plain conversation or a bare issue), work from that and say so.
 
 ## Process
@@ -22,7 +23,7 @@ Adapted from mattpocock/skills (`to-tickets`), MIT License.
    - Each ticket cuts a narrow but COMPLETE path through every layer of its repo (schema, API, UI, tests): vertical, not a layer. A completed ticket is verifiable on its own.
    - A ticket fits one fresh context window and touches exactly one repo (`layout.md` names them).
    - Prefactoring comes first.
-   - Every ticket has a `parent` story (its main one), except pure prefactoring. A ticket that also completes other stories lists them in `delivers`; don't split a ticket to give each story its own.
+   - Every ticket has a `parent` story (its main one, by story id such as `US-01`), except pure prefactoring. A ticket that also completes other stories lists them in `delivers`; don't split a ticket to give each story its own.
 3. **Give each ticket its edges**, each with a type. **Default to `merge`**, in one repo or across repos; use another type only when its condition holds and you can say why in the ticket:
    - `merge` (default): downstream waits for the upstream merge.
    - `snapshot`: downstream may start from a built, pinned pre-release of upstream. Use only when the upstream repo publishes snapshot builds and the downstream repo pins them (ask the user or read the repo's build and release setup). "Different repo" alone is not a reason.
@@ -31,7 +32,12 @@ Adapted from mattpocock/skills (`to-tickets`), MIT License.
    Soft links only where they apply: `after` (do later if cheap; not a blocker), `ships_with` (a group whose PRs must merge together), `related` (read together, no order). A ticket with no blockers can start now.
 4. **Give each ticket a kind**: `agent` (an implementer can do it) or `human` (credentials, an infra apply, manual config, a decision, a console click). Give every human ticket a one-line reason and a checklist of the manual steps.
 5. **Wide refactors are the exception to vertical slicing.** One mechanical change (rename a column, retype a shared symbol) whose blast radius fans across the code can't land green as one slice. Sequence it as expand, migrate in batches sized by blast radius (each blocked by the expand), then contract (blocked by every batch).
-6. **Quiz the user.** Present a numbered list: title, kind, repo, parent story, `blocked_by` with edge types, and what it delivers end to end. Ask: is the granularity right, does each ticket depend only on tickets that gate it, should any be merged or split. Iterate until they approve.
+6. **Quiz the user.** Present a numbered list: title, kind, repo, parent story, `blocked_by` with edge types, and what it delivers end to end. Ask these as three separate questions, one at a time, and wait for each answer:
+   1. Is the granularity right?
+   2. Does each ticket depend only on tickets that gate it?
+   3. Should any be merged or split?
+
+   Iterate until they approve.
 7. **Publish** through the operations in `issue-tracker.md`, blockers first so edges can reference real ids.
 
 ## Ticket content
