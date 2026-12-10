@@ -1,6 +1,6 @@
 ---
 name: implement
-description: "Implement one ticket, or a piece of work from the conversation, in an isolated worktree or branch: test-first, verified, committed, then reviewed. Use when the user gives a ticket reference or describes work to build."
+description: "Implement one ticket, or a piece of work from the conversation, in an isolated worktree or branch: test-first, verified, committed, then reviewed. Or implement a whole spec across its tickets and repos. Use when the user gives a ticket or spec reference or describes work to build."
 disable-model-invocation: true
 ---
 
@@ -10,7 +10,7 @@ Build one piece of work, test-first, in its own worktree or branch.
 
 Adapted from mattpocock/skills (`implement`), MIT License.
 
-Ticket mode only. Spec mode (a whole spec across its tickets and repos) and work tracking are added by later tickets, ISSUES-33 and ISSUES-34.
+Two modes: ticket mode (sections 1-5) builds one ticket; spec mode (section 6) orchestrates a whole spec across its tickets and repos. Work tracking is added by a later ticket, ISSUES-34.
 
 ## Read first
 
@@ -60,3 +60,24 @@ Run typechecking regularly, single test files regularly, and the verify command 
 2. Call the Skill tool with "code-review" on the work.
 3. Commit the fixes on top as a separate commit.
 4. Report the branch, the base, the commits, the verify result, and any acceptance criterion not met. Do not merge, and do not push unless asked.
+
+## 6. Spec mode
+
+A spec reference (not a ticket) is the input. The goal: every ticket done, merged on its repo's integration branch, and one draft PR per repo. Pass context pointers only (ticket reference, branch, base); never repeat ticket text to a subagent.
+
+1. **Read the graph.** Fetch the spec and expand it to its tickets as `/bedrock:ship` step 1 does. For each ticket keep `repo`, `kind`, status and `blocked_by` with edge types. Skip tickets already done. No ticket: stop.
+2. **Integration branches.** Before any implementer starts, in every repo that has tickets, create `integration/<spec>` from that repo's base branch (`git -C <repo> branch integration/<spec> <base>`); reuse it when it exists. Stop on a dirty tree under `branch` isolation.
+3. **Frontier.** A ticket is on the frontier when it is `kind: agent`, not done, and each blocker is satisfied:
+   - `merge`: the upstream ticket is merged into its repo's integration branch.
+   - `snapshot` / `release`: the upstream is merged, and the user has confirmed the artifact and the version to pin. Ask once per edge, name the artifact, and pin that version in the downstream ticket's brief.
+   - `kind: human` tickets are never dispatched. A human ticket stays open until the user says it is done; its dependents stay blocked. List them as "waiting on you" (reference, title, manual steps) at every checkpoint and in the final summary.
+   - `after`, `related` and `ships_with` never block.
+4. **Dispatch.** One implementer subagent per frontier ticket, in the background, told only the ticket reference, its repo path and the integration branch to base on. It runs this skill's ticket mode (sections 1-5, including `tdd`), merges the integration branch tip into its branch before reporting, and does not merge. Use `isolation` from `layout.md`:
+   - `worktree`: all frontier tickets of a repo run in parallel.
+   - `branch`: one ticket at a time per repo, refusing a dirty tree.
+   - Repos run in parallel either way.
+5. **Merge and close.** When an implementer reports, a merger subagent merges its `ticket/<id>` into `integration/<spec>` in that repo and the verify command runs there. Right after the merge, mark the ticket done through the adapter's "move status" so dependents unblock. A ticket that fails or leaves an acceptance criterion unmet is not merged: report it and keep its dependents blocked.
+6. **Repeat.** Recompute the frontier after each merge and dispatch the new tickets. At each checkpoint show done, running, blocked and waiting-on-you. Stop when nothing is runnable: either all agent tickets are done, or only human or unconfirmed `snapshot`/`release` edges remain; then ask the user.
+7. **Review and PRs.** When all tickets are done, once per repo run `code-review` (Skill tool) against its integration branch, fix findings in one implementer subagent, then open one draft PR per repo with the `pr` skill, and link them as `/bedrock:ship` does: each PR lists the others under "Related PRs". Drafts only; never merge or mark ready. Pushing needs the user's go-ahead.
+8. **Clean up.** In the repo that owns each, remove its worktree (`git -C <repo> worktree remove .worktrees/<id>`) and delete the `ticket/<id>` branch once merged. Keep the integration branches (the PRs use them).
+9. **Summary.** Per repo: integration branch, PR URL, tickets merged. Then tickets waiting on the user, tickets not done and why, and any unmet acceptance criteria.
