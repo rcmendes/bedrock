@@ -71,7 +71,7 @@ Only when D ran.
 
 ### `docs/agents/work-tracking.md`
 
-Only when E was accepted. Copy `trackers/<tracker>.work-tracking.md` (`orbit.work-tracking.md`) verbatim, every operation included; skills follow its operations by name (claim, claim in worktree, heartbeat, checkpoint, ask, answer, takeover). Its absence means work tracking is off.
+Only when F was accepted. Copy `trackers/<tracker>.work-tracking.md` (`orbit.work-tracking.md`) verbatim, every operation included; skills follow its operations by name (claim, claim in worktree, heartbeat, checkpoint, ask, answer, takeover). Its absence means work tracking is off.
 
 ### Root pointers
 
