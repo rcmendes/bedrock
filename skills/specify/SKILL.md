@@ -31,7 +31,7 @@ Each user story is its own artifact. The spec holds only a pointer to it, so a s
 - **Local tracker:** `.scratch/<feature>/stories/US-NN-<slug>.md`, numbered from `01`, with the front matter defined in `issue-tracker.md` (`type: story`, `spec: <feature>`). When you write or refresh `.scratch/<feature>/README.md`, read it first and follow its rule in `issue-tracker.md`: rewrite only the generated table, never the whole file.
 - **Remote tracker:** one issue per story, created as a child of the spec issue (adapter: "create child"). The pointer is the issue reference.
 
-Local story front matter sets `type: story`, `status: todo`, `spec`, and `repo` (the repo whose behaviour the story changes; multi-repo only; a story spanning two repos is split into one per repo). `spec-view` shows `repo` from it, so never leave it only in the notes.
+Local story front matter sets `id: US-NN` (the number from the file name; tickets reference stories by it), `type: story`, `status: todo`, `spec`, and `repo` (the repo whose behaviour the story changes; multi-repo only; a story spanning two repos is split into one per repo). `spec-view` shows `repo` from it, so never leave it only in the notes.
 
 A story file or issue:
 
