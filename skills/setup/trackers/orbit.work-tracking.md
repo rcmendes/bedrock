@@ -36,3 +36,25 @@ For a ticket whose claim is stale or whose agent is gone.
 4. If the folder was deleted, run `git worktree prune`, then claim with `--worktree` again; the branch and its commits survive.
 5. Never reset, clean or discard a dirty tree: uncommitted changes are the previous agent's work. Read them, then continue or commit them.
 6. Record a checkpoint with `--progress "taken over @<sha>"` before new work.
+
+## Optional operations
+
+Same rule as in `trackers/README.md`, with `docs/agents/work-tracking.md` as the project's copy. The review operations also need the Board's review workflow: no capability names it, so the same `orbit capabilities --json` output must list `submit`, `approve` and `request_changes` under `data.workflow.transitions` (a `minimal` workflow lists the `workflow` capability but has none of them).
+
+### claim without overlap
+Requires capability: scheduler
+
+`orbit ready --parent <spec-key> --all --strategy critical-path,touches --claim --by <name> --exclude-label <names.kind.human> --json` claims the highest-priority ready ticket whose `touches` paths overlap no ticket another identity holds, claimed or submitted and awaiting review. It returns that ticket in `data`; `data: null` with `meta.reason` `NO_READY_TASKS` means nothing can be claimed now: wait until a held ticket is approved or released, never force. Plain `claim` does not check overlap. Tickets with no `touches` never conflict. Paths are compared without the repo, so the same path in two repos counts as an overlap (safe, but it may hold a ticket back). The claim has no worktree: run "claim in worktree" afterwards with the same `<name>`, which renews the lease.
+
+### submit
+Requires capability: workflow
+
+`orbit submit <key> --by <name> --command "<verify command>" --exit-code <n> --commit <sha> --file <path> [--file ...] --note "<checks>" --json`. Moves the ticket from `in_progress` to `in_review` and records the evidence; it releases the claim, so the ticket stays held only through review. One `--file` per path the work changed (from `git diff --name-only <base>`). `<checks>` is one line per check from the ticket's own checks (its `verification` field) with its result, for example `grep README: pass`; without ticket checks, `no ticket checks`. Run it after the last commit, before reporting.
+
+### review verdict
+Requires capability: workflow
+
+For a ticket in `in_review`, by the merger (`--by <name>`, its own identity):
+- Failed review: `orbit review <key> --verdict request-changes --reason "<findings>" --by <name> --json`. The ticket returns to `in_progress` assigned to its last submitter, with no lease. Re-dispatch with `orbit claim <key> --by <new-name> --steal --worktree --base <integration-branch>` (a plain `claim` is refused as `CLAIM_STALE` for a new name), then submit again.
+- Approval: only after the ticket is merged into the integration branch and verify passed there: `orbit review <key> --verdict approve --by <name> --json`. It closes the ticket as `done`, so its dependents unblock; do not also run "finish".
+- Attempts cap: the Board's `max_attempts` policy rule counts the request-changes verdicts. The Board owner sets it in `config.toml` (a `[[policy.rules]]` entry on `request_changes` with `max_attempts = <n>`); bedrock does not write it, and a Board without it never escalates. The one past the cap returns `data.status` `needs_human` instead of `in_progress`: do not re-dispatch, report the ticket and the last reason to the user.
