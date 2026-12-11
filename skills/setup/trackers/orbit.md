@@ -106,6 +106,11 @@ Requires capability: batch
 
 Checks that prove one ticket is done, beyond the repo's verify command, as Orbit's `verification` field: `"verification": "<checks>"` in the ticket's batch `add`, or `--verification "<checks>"` on `orbit add`. Orbit lists no capability for this field; it ships with the batch it is published in, so `batch` gates it.
 
+### event history
+Requires capability: workflow
+
+One ticket's event timeline, oldest first: `orbit history <key> --json`; `data.events` lists `type`, `verb`, `actor`, `at` and `data` (the status change as `from` and `to`). Verbs: `claim` (an `issue.assigned` event with a different `assignee.to` than `from` is a takeover), `submit`, `review` (back to `in_progress` is request-changes), `ask`, `answer`, `reopen`, `done`. Reasons and blocker text are in the ticket's comments and checkpoint, not in the events. Orbit lists no history capability: `workflow` is the nearest one, and an Orbit without the command fails; treat that failure as the capability being absent and take the path without it.
+
 ## Conventions
 
 Pocock's stock skills (`triage`, `to-tickets`, `wayfinder`) read this section and the three below by heading. Each maps onto the operations above.
