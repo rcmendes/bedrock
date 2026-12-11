@@ -4,11 +4,13 @@ For a tracker bedrock has no adapter for. Required: `tracker_description` in `do
 
 ## Operations
 
-### create slice parent
-As `tracker_description` says.
+### create spec
+As `tracker_description` says. The spec is one issue whose body holds the stories as inline `### US-NN` headings; stories are never separate issues.
+
+If `tracker_description` states a limit on body size, record it on its own line as `Body limit: <N> characters`. With no such line, `specify` skips its size check and tells the user.
 
 ### create child
-As `tracker_description` says; set the parent to the slice parent.
+As `tracker_description` says, for tickets only; set the parent to the spec issue.
 
 ### link blocker
 As `tracker_description` says, with the edge type (`snapshot`, `merge`, `release`).

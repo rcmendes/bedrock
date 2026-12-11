@@ -4,11 +4,11 @@ Access: the Atlassian MCP. Required settings: `jira_project`, `slice_issue_type`
 
 ## Operations
 
-### create slice parent
+### create spec
 Create an issue of `slice_issue_type` in `jira_project` with the slice title and spec summary. Keep its key as the parent reference.
 
 ### create child
-Create an issue of `child_issue_type` in `jira_project` with the parent set to the slice parent. Add the kind label (`names.kind.<kind>`).
+Create an issue of `child_issue_type` in `jira_project` with the parent set to the spec issue. Add the kind label (`names.kind.<kind>`).
 
 ### link blocker
 Create a native "Blocks" issue link from the blocker to the blocked ticket. Add the edge label (`names.edge.<snapshot|merge|release>`) to the blocked ticket, since the native link carries no edge type.

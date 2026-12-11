@@ -14,7 +14,7 @@ Label rule: GitLab creates a missing label on the fly when you pass `--label`. B
 
 ## Operations
 
-### create slice parent
+### create spec
 `glab issue create --repo <gitlab_project> --title ... --description-file <spec.md> --yes`. The description holds the whole spec, with every user story inline as a `### US-NN <title>` heading. Stories are not separate issues. Keep the issue number (`iid`) as the spec reference.
 
 ### create child

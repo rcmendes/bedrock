@@ -4,11 +4,11 @@ Access: the Linear MCP. Required setting: `linear_team`. Use the tool names the 
 
 ## Operations
 
-### create slice parent
+### create spec
 Create an issue in team `linear_team` with the slice title and spec summary. Keep its identifier as the parent reference.
 
 ### create child
-Create an issue in the same team with the parent set to the slice parent (sub-issue), plus the kind label.
+Create an issue in the same team with the parent set to the spec issue (sub-issue), plus the kind label.
 
 ### link blocker
 Create a "blocks" relation from the blocker to the blocked issue, if the MCP offers it. Also add the edge label (`names.edge.<snapshot|merge|release>`) to the blocked issue. See Fallbacks.

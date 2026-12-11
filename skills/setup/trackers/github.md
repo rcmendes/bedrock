@@ -12,7 +12,7 @@ Label rule: before any `--label` or `--add-label`, check that the label exists w
 
 ## Operations
 
-### create slice parent
+### create spec
 `gh issue create --repo <github_repo> --title ... --body-file <file>`. Creates the spec issue; its body holds the stories as inline `### US-NN` headings. Keep the issue number as the parent reference. Stories are never separate issues.
 
 ### create child

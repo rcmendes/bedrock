@@ -43,7 +43,7 @@ Set `updated_at` on every write. A ticket is **ready** when its status is `todo`
 
 ## Operations
 
-### create slice parent
+### create spec
 Create `.scratch/<feature>/` with `spec.md`, which holds the stories inline. The folder is the parent reference.
 
 ### create child
