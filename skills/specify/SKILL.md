@@ -1,6 +1,6 @@
 ---
 name: specify
-description: "Turn the current conversation into a spec whose user stories are separate files (or tracker issues) that the spec points to, and publish it to the project's issue tracker. No interview, only synthesis."
+description: "Turn the current conversation into one spec with its user stories inline, check it against the glossary and the tracker's size limit, and publish it to the project's issue tracker. No interview, only synthesis."
 disable-model-invocation: true
 ---
 
@@ -20,33 +20,37 @@ Adapted from mattpocock/skills (`to-spec`), MIT License.
 
 1. Explore the code the feature touches, in every repo it touches, if you haven't already.
 2. Sketch the **seams** the feature will be tested at. Prefer existing seams, and the highest one possible; the ideal number is one. Check with the user that they match their expectations.
-3. Write the stories first, then the spec that points at them (templates below).
+3. Write the spec with its stories inline (templates below).
 4. Run the self-check, fix what fails.
 5. Publish through the tracker adapter and report where the spec and stories live.
 
-## Stories are separate
+## Stories live in the spec
 
-Each user story is its own artifact. The spec holds only a pointer to it, so a story can be edited, linked, assigned and tracked on its own.
-
-- **Local tracker:** `.scratch/<feature>/stories/US-NN-<slug>.md`, numbered from `01`, with the front matter defined in `issue-tracker.md` (`type: story`, `spec: <feature>`). When you write or refresh `.scratch/<feature>/README.md`, read it first and follow its rule in `issue-tracker.md`: rewrite only the generated table, never the whole file.
-- **Remote tracker:** one issue per story, created as a child of the spec issue (adapter: "create child"). The pointer is the issue reference.
-
-Local story front matter sets `id: US-NN` (the number from the file name; tickets reference stories by it), `type: story`, `status: todo`, `spec`, and `repo` (the repo whose behaviour the story changes; multi-repo only; a story spanning two repos is split into one per repo). `spec-view` shows `repo` from it, so never leave it only in the notes.
-
-A story file or issue:
+Stories are not separate files or issues. Each is a heading inside the spec's `## User Stories` section; tickets are the only child issues.
 
 ```md
+### US-01 <plain title>
+Repo: <name>
+
 **As a** <actor>, **I want** <feature>, **so that** <benefit>.
 
-## Notes
 Edge cases, constraints or examples specific to this story. Omit when empty.
 ```
 
+- Ids are `US-NN`, numbered from `01`, stable once published (tickets reference them).
+- The `Repo: <name>` line is for multi-repo workspaces only: the repo whose behaviour the story changes. A story spanning two repos is split into one per repo. Single-repo: omit the line.
+- No status. Progress lives on tickets.
+- Marking (bold actors, italic glossary terms) follows `story-format.md`.
+
 Write a long list that covers every aspect of the feature. One behaviour per story; split a story that needs "and".
+
+## Story format reference
+
+Read `story-format.md`, in this skill's folder (`skills/specify/`), before writing stories. It holds the highlight convention and the glossary check; `decompose` reads the same file as `../specify/story-format.md` so the two cannot drift. If it cannot be read, say so and stop.
 
 ## Spec template
 
-Write `spec.md` (local) or the spec issue body (remote). Pocock's sections stay; the three marked NEW are required.
+Write `.scratch/<feature>/spec.md` (local) or the spec issue body (remote). One file or one issue; no `stories/` folder, no child story issues. Pocock's sections stay; the three marked NEW are required.
 
 ```md
 ## Problem Statement
@@ -56,8 +60,8 @@ The problem, from the user's perspective.
 The solution, from the user's perspective.
 
 ## User Stories
-- [US-01 <title>](stories/US-01-<slug>.md)
-- [US-02 <title>](stories/US-02-<slug>.md)
+### US-01 <title>
+...
 
 ## Implementation Decisions
 - Modules to build or change, and which repo each lives in
@@ -87,15 +91,26 @@ Rules for the body:
 
 - No file paths or code snippets in decisions; they go stale. Exception: a snippet from a prototype that encodes a decision more precisely than prose (state machine, schema, type shape). Keep only the decision-rich part and say it came from a prototype.
 - Multi-repo: name the repo for every module and interface.
-- The `## User Stories` section contains only links, one per story, and no prose.
+- The `## User Stories` section contains only story headings and their bodies, no other prose.
 
 ## Self-check before publishing
 
-- Every story link resolves to a file or issue that exists, and every story file is linked from the spec.
+- Every story has a unique `US-NN` heading and a plain title; no story has a status.
+- Every actor is bold and every glossary term italic, in every occurrence inside a story (`story-format.md`).
 - The three NEW sections are present and not empty. Write "None, because <reason>" instead of leaving one blank.
 - Each acceptance criterion could be checked by someone who hasn't read the conversation.
-- Every module in Implementation Decisions names its repo (multi-repo only).
+- Every module in Implementation Decisions names its repo, and every story has a `Repo:` line (multi-repo only).
+- Glossary check, as `story-format.md` defines it. Advisory: list its findings in the final report, never block on them, never edit a glossary.
+- Size check, below. Unlike the glossary check, this one blocks.
+
+## Size check
+
+Read the body limit from `docs/agents/issue-tracker.md` (the adapter's recorded limit). Measure the finished spec body in characters.
+
+- Over the limit: stop. Publish nothing. Tell the user the length, the limit, and that the spec must be shortened or split; never truncate.
+- Within 10% of the limit: publish, and warn with the length and the limit.
+- No limit recorded (for example the local tracker): skip the check.
 
 ## Publish
 
-Follow the operations in `issue-tracker.md`: "create slice parent" for the spec, "create child" for each story, then report the spec reference and each story reference. Do not close or modify any pre-existing parent issue.
+Follow the operations in `issue-tracker.md`: "create slice parent" for the spec only. Report the spec reference, then the glossary findings, then any size warning. Do not close or modify any pre-existing parent issue.
