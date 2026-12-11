@@ -2,7 +2,7 @@
 
 Sources: Effective Go (https://go.dev/doc/effective_go), Go Code Review Comments (https://go.dev/wiki/CodeReviewComments), and the Go Blog posts cited per rule. What `gofmt`, `go vet` and the compiler enforce is left out.
 
-Drafted from official documentation; run once on a planted case (see the README status), not yet on a real project, and not yet reviewed by the owner.
+Drafted from official documentation; verification record in `docs/verification/standards-review/` in bedrock's repository; not yet run on a real project or reviewed by the owner.
 
 ### GO-01 Every error is handled
 **Rule**: An error result is checked and then handled or returned; it is never discarded with `_`.
@@ -108,7 +108,7 @@ Drafted from official documentation; run once on a planted case (see the README 
 ### GO-17 Receiver names are short and consistent
 **Rule**: A receiver has a short name taken from its type (`c` for `Client`), the same on every method of the type, and is never `this`, `self` or `me`.
 **Why**: A consistent short name keeps method bodies readable; a mixed one makes readers check whether it is the same value.
-**Severity**: hard
+**Severity**: judgement
 **Source**: https://go.dev/wiki/CodeReviewComments (Receiver Names)
 
 ### GO-18 Receiver kinds are not mixed on one type
@@ -145,7 +145,7 @@ Drafted from official documentation; run once on a planted case (see the README 
 ### GO-23 Keys and secrets come from crypto/rand
 **Rule**: Anything used as a key, token or other secret is generated with `crypto/rand`, never `math/rand`.
 **Why**: `math/rand` has too little entropy for secrets, so the values can be guessed.
-**Severity**: hard
+**Severity**: judgement
 **Source**: https://go.dev/wiki/CodeReviewComments (Crypto Rand)
 
 ### GO-24 Test failures say what was called, what came back and what was expected

@@ -8,7 +8,7 @@ disable-model-invocation: true
 
 Review code against **standards files**, rank the **findings**, and let the user decide which become tickets. The skill never edits code.
 
-`format.md` (next to this file) is the only definition of a rule, the `standards` and `design` keys in `layout.md`, overriding by id, and the decisions file. Follow it; this skill does not restate it. Decisions behind the design: `docs/adr/0003-standards-review-is-opt-in-and-never-edits-code.md`.
+`format.md` (next to this file) is the only definition of a rule, the `standards` and `design` keys in `layout.md`, overriding by id, and the decisions file. Follow it; this skill does not restate it. The decisions behind this are in bedrock's ADR 0003.
 
 ## Read first
 

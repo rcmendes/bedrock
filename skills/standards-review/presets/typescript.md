@@ -1,7 +1,7 @@
 # TypeScript standards
 
 Sources: the TypeScript Handbook and TSConfig reference on typescriptlang.org, and the typescript-eslint rule docs on typescript-eslint.io. TypeScript has no official style guide, so this preset is thin: it holds only what those pages say about code, and nothing the compiler's `strict` flags or typescript-eslint's `recommended` rules already enforce.
-Drafted from official documentation; run once on a planted case (see the README status), not yet on a real project. The owner reviews it before it ships.
+Drafted from official documentation; verification record in `docs/verification/standards-review/` in bedrock's repository. Not yet run on a real project; the owner reviews it before it ships.
 
 ### TS-01 Narrow with a guard, not an assertion
 **Rule**: Narrow a value with a check or a type predicate instead of an `as` assertion to a narrower type.
@@ -71,8 +71,8 @@ Drafted from official documentation; run once on a planted case (see the README 
 
 ### TS-11 Enum members are all strings or all numbers
 **Rule**: An enum does not mix string and numeric members.
-**Why**: The Handbook advises against it, and `Object.keys`, `Object.values` and `Object.entries` on a mixed enum return a confusing blend of names and values.
-**Severity**: hard
+**Why**: The Handbook advises against it, and `Object.keys`, `Object.values` and `Object.entries` on a mixed enum return a confusing blend of names and values; typescript-eslint enables `no-mixed-enums` only in `strict-type-checked`, so the default lint sets do not catch it.
+**Severity**: judgement
 **Source**: https://www.typescriptlang.org/docs/handbook/enums.html (Heterogeneous enums) ; https://typescript-eslint.io/rules/no-mixed-enums/
 
 ### TS-12 Await a returned promise inside try/catch

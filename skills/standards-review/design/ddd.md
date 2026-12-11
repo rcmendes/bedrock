@@ -1,6 +1,6 @@
 # ddd design profile
 
-Run once on a planted case in Kotlin and TypeScript (see the README status), never in Go or Rust. Rules on a rich domain model: behaviour and invariants live in the domain, expected outcomes are typed, and the domain is its own model. Where a rule overlaps a code-review smell (Primitive Obsession, Feature Envy), it asks for more than the smell does. Rules are judgement; none can be proved by an import check alone (the import checks are in the `hexagonal` profile). Sources are given only where the page was opened; the rest are design practice from Evans, *Domain-Driven Design*, which this file does not quote.
+Run only on planted cases in Kotlin and TypeScript (see `docs/verification/standards-review/` in bedrock's repository). Rules on a rich domain model: behaviour and invariants live in the domain, expected outcomes are typed, and the domain is its own model. Where a rule overlaps a code-review smell (Primitive Obsession, Feature Envy), it asks for more than the smell does. Rules are judgement; none can be proved by an import check alone (the import checks are in the `hexagonal` profile). Sources are given only where the page was opened; the rest are design practice from Evans, *Domain-Driven Design*, which this file does not quote.
 
 ### DDD-01 Entities guard their own state
 **Rule**: An entity or aggregate changes state only through its own methods, which refuse changes that break its invariants; it exposes no public setter or mutable field for state that has rules.
@@ -31,7 +31,7 @@ Run once on a planted case in Kotlin and TypeScript (see the README status), nev
 
 ### DDD-04 Expected business outcomes are typed results, not exceptions
 **Rule**: A domain operation whose failure is a normal business outcome (insufficient stock, a rule violated, an item not found) returns a typed result that lists the outcomes; it does not throw, and the caller cannot ignore the failure case.
-**Why**: Exceptions are invisible in the signature and the compiler does not check that callers handle them. A closed result type makes every outcome part of the contract. Exceptions stay for bugs and broken infrastructure.
+**Why**: Exceptions are invisible in the signature and the compiler does not check that callers handle them; a closed result type makes every outcome part of the contract. Exceptions stay for bugs and broken infrastructure.
 **Severity**: judgement
 **Source**: https://kotlinlang.org/docs/sealed-classes.html (a sealed type and an exhaustive `when`); https://doc.rust-lang.org/book/ch09-02-recoverable-errors-with-result.html (`Result` for recoverable errors); https://www.typescriptlang.org/docs/handbook/2/narrowing.html (discriminated unions and `never` exhaustiveness); https://go.dev/blog/errors-are-values (errors are ordinary values)
 **Example**: `fun pay(): PayResult` with `Paid | AlreadyPaid | InsufficientFunds`, not `throw InsufficientFundsException`.

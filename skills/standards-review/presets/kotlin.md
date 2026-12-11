@@ -2,7 +2,7 @@
 
 Sources: the Kotlin coding conventions and the Kotlin library authors' guidelines (API guidelines) on kotlinlang.org, plus the language docs for the features a rule relies on. Each rule names its page.
 
-Drafted from official documentation and run once on a planted case (see the README status), not yet on a real project. The owner reviews it before it ships.
+Drafted from official documentation; verification record in `docs/verification/standards-review/` in bedrock's repository. Not yet run on a real project; the owner reviews it before it ships.
 
 ### KT-01 Collections are declared with read-only types
 **Rule**: A collection property or variable is declared as `List`, `Set`, `Map` or `Collection` and built with `listOf`, `setOf` or `mapOf`, not `arrayListOf` or `mutableListOf`, unless it is mutated.
@@ -61,7 +61,7 @@ Drafted from official documentation and run once on a planted case (see the READ
 ### KT-09 Platform types are given an explicit Kotlin type
 **Rule**: A public function or a package-level or class-level property whose value comes from a Java expression declares its Kotlin type explicitly, nullable or not.
 **Why**: An inferred platform type (`T!`) skips null checks at compile time and fails with a `NullPointerException` at runtime.
-**Severity**: hard
+**Severity**: judgement
 **Source**: https://kotlinlang.org/docs/coding-conventions.html (Platform types); https://kotlinlang.org/docs/java-interop.html (Null-safety and platform types)
 **Example**: `val name: String? = javaObject.name`, not `val name = javaObject.name`.
 

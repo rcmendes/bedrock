@@ -58,12 +58,16 @@ contexts:                   # multi-repo: repos; monorepo: contexts; single: omi
   - name: web
     path: ./web
     verify: pnpm test
+standards:                  # question G: one entry per accepted language
+  - language: kotlin
+    source: preset
+design: []                  # question G: none; or [ddd, hexagonal]
 ---
 ```
 
 `verify` sits at the top level for `single` and on each context otherwise.
 
-`layout.md` may also carry `standards` and `design` keys, at the top level or per context. They are optional and defined in `skills/standards-review/format.md`, which is their only definition. Question G writes them as that file says: a `none` design answer writes no `design` key, and presets accepted for every detected language may write no `standards` key.
+`layout.md` may also carry `standards` and `design` keys, at the top level or per context. They are optional and defined in `skills/standards-review/format.md`, which is their only definition. Question G writes both explicitly: a `standards` entry (`language`, `source: preset`) for each accepted language, and `design: []` when the answer is `none`, so a re-run can tell an answer from an absent key.
 
 ### `docs/agents/domain.md`
 
@@ -93,7 +97,7 @@ Only when F was accepted. Copy `trackers/<tracker>.work-tracking.md` (`orbit.wor
 
 ### Re-running on an older project
 
-If `layout.md` already exists, ask only what is missing (`isolation`, `verify` per context, and question G when it has neither `standards` nor `design`), then show the diff and add just those keys, leaving the rest of the file untouched. Offer the `.gitignore` entry again if the isolation is `worktree` and it is missing.
+If `layout.md` already exists, ask only what is missing (`isolation`, `verify` per context, and question G only when neither `standards` nor `design` exists), then show the diff and add just those keys, leaving the rest of the file untouched. Offer the `.gitignore` entry again if the isolation is `worktree` and it is missing.
 
 Then refresh the adapter copies, which go stale when bedrock ships a newer adapter. Compare the operations in `docs/agents/issue-tracker.md` (and `docs/agents/work-tracking.md`, if present) with the current `trackers/<tracker>.md` (and `<tracker>.work-tracking.md`) for the tracker recorded there. Where they differ, show the diff and, on the user's yes, replace the operations and Default names block with the adapter's, keeping the project's own settings (`github_repo`, `jira_project`, ...) and any edits the user marks as intentional. If `issue-tracker.md` names a tracker with no adapter, leave it alone.
 

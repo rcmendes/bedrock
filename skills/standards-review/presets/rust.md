@@ -1,7 +1,7 @@
 # Rust standards
 
 Sources: the Rust API Guidelines (https://rust-lang.github.io/api-guidelines/), the Clippy lint index and lint groups (https://clippy.rust-lang.org/master/index.html, https://doc.rust-lang.org/clippy/lints.html) and The Rust Programming Language book. Only lints outside Clippy's default set are used (pedantic and restriction); rustfmt and the compiler's warnings are not repeated here.
-Drafted from official documentation; run once on a planted case (see the README status), not yet on a real project. The owner reviews it before it ships. Rules about public items apply to library crates and to the public surface of a workspace crate that others depend on.
+Drafted from official documentation; verification record in `docs/verification/standards-review/` in bedrock's repository. Not yet run on a real project; the owner reviews it before it ships. Rules about public items apply to library crates and to the public surface of a workspace crate that others depend on.
 
 ### RS-01 Newtypes separate values that mean different things
 **Rule**: A value with its own meaning (an id, an amount in a unit, a validated string) is wrapped in a newtype instead of passed as a bare `u64`, `f64` or `String`.
@@ -59,7 +59,7 @@ Drafted from official documentation; run once on a planted case (see the README 
 ### RS-09 Public fallible and panicking functions document how they fail
 **Rule**: A public function that returns `Result` has an `# Errors` section in its doc comment, and one that can panic has a `# Panics` section, each saying when.
 **Why**: Callers need to know how a function can fail without reading its body.
-**Severity**: hard
+**Severity**: judgement
 **Source**: https://rust-lang.github.io/api-guidelines/documentation.html#c-failure, https://clippy.rust-lang.org/master/index.html (`missing_errors_doc`, `missing_panics_doc`, pedantic)
 
 ### RS-10 Struct fields are private by default
@@ -125,7 +125,7 @@ Drafted from official documentation; run once on a planted case (see the README 
 **Source**: https://rust-lang.github.io/api-guidelines/predictability.html#c-ctor
 
 ### RS-20 A function takes ownership only when it needs it
-**Rule**: A parameter is taken by value only if the function consumes or stores it; otherwise it is borrowed. A function does not borrow an argument and then clone it internally.
+**Rule**: A parameter is taken by value only if the function consumes or stores it, otherwise it is borrowed, and a function does not borrow an argument and then clone it internally.
 **Why**: The caller decides where copies happen, and a by-value parameter that is only read forces needless moves or clones on callers.
 **Severity**: judgement
 **Source**: https://rust-lang.github.io/api-guidelines/flexibility.html#c-caller-control, https://clippy.rust-lang.org/master/index.html (`needless_pass_by_value`, pedantic)
