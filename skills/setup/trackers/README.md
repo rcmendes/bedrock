@@ -17,3 +17,20 @@ Every adapter defines the same operations, so skills never name a tracker: creat
 The GitLab adapter is written from the `glab` docs and untested.
 
 A tracker that supports work tracking may also ship `<tracker>.work-tracking.md` (today only `orbit.work-tracking.md`). Setup copies it to `docs/agents/work-tracking.md` when the user opts in. Its operations: claim, claim in worktree, heartbeat, checkpoint, ask, answer, finish, takeover.
+
+## Optional operations
+
+An adapter may add an `## Optional operations` section after its required operations (before any Default names block). Each entry is a `### <name>` heading, like the required ones, and its first line declares the capability it needs:
+
+`Requires capability: <capability>`
+
+`<capability>` is a name `orbit capabilities --json` lists (Orbit is the only tracker with such a listing today). An adapter with no optional operations leaves the section empty, with the line `None.`
+
+Rule for every skill: use an optional operation only when both hold, otherwise behave exactly as without it, with no error and no mention to the user:
+
+1. the project's copy of the adapter (`docs/agents/issue-tracker.md`) has that operation, and
+2. the tracker reports the capability: for Orbit, `orbit capabilities --json` returns `ok` and lists it. A tracker with no such listing never reports one, so its optional operations stay unused.
+
+A project whose copy predates the operation, or a Board that does not report the capability, takes the existing path. Required operations are never gated.
+
+Setup copies the optional section with the rest of the adapter, and its re-run refresh picks up optional operations added later.
