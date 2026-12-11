@@ -22,7 +22,7 @@ Adapted from mattpocock/skills (`to-spec`), MIT License.
 2. Sketch the **seams** the feature will be tested at. Prefer existing seams, and the highest one possible; the ideal number is one. Check with the user that they match their expectations.
 3. Write the spec with its stories inline (templates below).
 4. Run the self-check, fix what fails.
-5. Publish through the tracker adapter and report where the spec and stories live.
+5. Publish through the tracker adapter and report where the spec lives and that its stories are inside it.
 
 ## Stories live in the spec
 
@@ -40,7 +40,7 @@ Edge cases, constraints or examples specific to this story. Omit when empty.
 - Ids are `US-NN`, numbered from `01`, stable once published (tickets reference them).
 - The `Repo: <name>` line is for multi-repo workspaces only: the repo whose behaviour the story changes. A story spanning two repos is split into one per repo. Single-repo: omit the line.
 - No status. Progress lives on tickets.
-- Marking (bold actors, italic glossary terms) follows `story-format.md`.
+- Marking follows `story-format.md`.
 
 Write a long list that covers every aspect of the feature. One behaviour per story; split a story that needs "and".
 
@@ -105,11 +105,11 @@ Rules for the body:
 
 ## Size check
 
-Read the body limit from `docs/agents/issue-tracker.md` (the adapter's recorded limit). Measure the finished spec body in characters.
+Read the body limit from `docs/agents/issue-tracker.md`: the adapter records it on its own line, exactly `Body limit: <N> characters` or `Body limit: none`. Measure the finished spec body in characters.
 
 - Over the limit: stop. Publish nothing. Tell the user the length, the limit, and that the spec must be shortened or split; never truncate.
 - Within 10% of the limit: publish, and warn with the length and the limit.
-- No limit recorded (for example the local tracker): skip the check.
+- `Body limit: none`, or no such line (for example Jira, Linear, Orbit, `other`): skip the check and tell the user it was skipped. A note that the number is unverified does not change the check.
 
 ## Publish
 

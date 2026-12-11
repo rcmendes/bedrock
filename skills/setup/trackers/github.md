@@ -2,7 +2,9 @@
 
 Access: the `gh` CLI, version 2.94.0 or newer (the release that added `--parent` and `--blocked-by`; verified on 2.106). Sub-issues need github.com or GHES 3.17+, and blocked-by relationships need GHES 3.19+. Required setting: `github_repo` (`org/repo`), the one repo that holds every issue, because work can span several repos. Pass it as `--repo <github_repo>` on every call.
 
-Body limit: unverified (believed ~65,536 characters). GitHub's docs do not state it; the API error "Body is too long (maximum is 65536 characters)" is the only evidence found. Applies to the spec issue body, which holds every story. Specify reads this line for its size check.
+Body limit: 65536 characters
+
+This number is unverified against GitHub's docs, which do not state it; the API error "Body is too long (maximum is 65536 characters)" is the only evidence found. It applies to the spec issue body, which holds every story.
 
 Markdown: bodies pass through unchanged, so bold, italic and `### US-NN` headings render on GitHub. Always use `--body-file`; never shell-escape, flatten or re-wrap the body, and never pass long bodies through `--body`.
 

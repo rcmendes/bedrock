@@ -4,7 +4,7 @@ A spec is a single file (local `spec.md`) or a single tracker issue, and each us
 
 Consequences:
 
-- Tracker body limits apply to the whole spec. Each adapter records its limit (GitHub: unverified, believed ~65,536 characters; GitLab: ~1,000,000 characters from its docs); `specify` warns near it, stops over it, and never truncates.
+- Tracker body limits apply to the whole spec. Each adapter records its limit (see the adapter docs in `skills/setup/trackers/`); `specify` warns near it, stops over it, and never truncates.
 - A story has no status. Progress is read from its tickets.
 - The old layout (separate story files or issues behind a pointer spec) is unsupported and not migrated.
 

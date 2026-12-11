@@ -21,7 +21,7 @@ Adapted from mattpocock/skills (`to-tickets`), MIT License.
 1. **Explore** the code in every repo the stories touch, if you haven't. Use the glossary vocabulary in titles and bodies, and respect ADRs in the area. Look for prefactoring: "make the change easy, then make the easy change."
 2. **Draft the tickets** with these rules:
    - Each ticket cuts a narrow but COMPLETE path through every layer of its repo (schema, API, UI, tests): vertical, not a layer. A completed ticket is verifiable on its own.
-   - A ticket fits one fresh context window and touches exactly one repo (`layout.md` names them).
+   - A ticket fits one fresh context window and touches exactly one repo (`layout.md` names them); in a multi-repo workspace, set it from the story's `Repo:` line.
    - Prefactoring comes first.
    - Every ticket has a `parent` story (its main one, by story id such as `US-01`, read from the spec's `### US-NN` headings), except pure prefactoring. A ticket that also completes other stories lists them in `delivers`; don't split a ticket to give each story its own.
 3. **Give each ticket its edges**, each with a type. **Default to `merge`**, in one repo or across repos; use another type only when its condition holds and you can say why in the ticket:
@@ -53,7 +53,7 @@ The end-to-end behaviour this ticket makes work, from the user's perspective, no
 - [ ] Criterion 2
 ```
 
-Marking: a ticket body keeps the marking of the story it quotes or paraphrases (bold actors, italic glossary terms, every occurrence), and follows the same convention for any term it adds. Ticket titles stay plain text.
+Marking follows `story-format.md`. Ticket titles stay plain text.
 
 Set `touches` only when you know the expected paths (relative to the ticket's repo; a directory covers its children). Keep paths and code snippets out of the body; they go stale. Exception: a prototype's decision-rich snippet (state machine, schema, type shape), noted as coming from a prototype.
 
@@ -63,7 +63,7 @@ Set `touches` only when you know the expected paths (relative to the ticket's re
 - Every `blocked_by` id exists; every edge type is `snapshot`, `merge` or `release`. Every `snapshot` or `release` edge has its reason written in the ticket.
 - Every agent ticket has a `repo` from `layout.md`; every human ticket has a checklist.
 - For each `### US-NN` story in the spec, its id appears on a `parent:` line or in a `delivers:` list of some ticket, in the front matter. Prose like "this also delivers US-04" does not count. List each story with the ticket that covers it, and fix any that has none.
-- Glossary check, as `story-format.md` defines it, run over each ticket body. A term a ticket introduces that no story names is reported as undefined. Advisory: list the findings in the final report, never block publishing, never edit a glossary.
+- Glossary check, as `story-format.md` defines it, run over each ticket body.
 - A ticket that needs something another ticket builds (an endpoint, a client method, an event, a schema) is blocked by it, directly or through others. Check this one by reading: nothing else will.
 
 ## Publish

@@ -4,7 +4,7 @@ Access: the `glab` CLI. Required setting: `gitlab_project` (`group/project`, sub
 
 Body limit: 1000000 characters
 
-The limit comes from GitLab's instance limits docs ("Size of comments and descriptions of issues, merge requests, and epics": about 1 million characters, about 1 MB; GitLab says it may drop in the future). Over the limit GitLab rejects the issue and creates nothing, so specify checks the spec length first and never truncates. Self-managed instances may set a lower limit.
+The limit comes from GitLab's instance limits docs ("Size of comments and descriptions of issues, merge requests, and epics": about 1 million characters, about 1 MB). Over the limit GitLab rejects the issue and creates nothing, so specify checks the spec length first and never truncates. Self-managed instances may set a lower limit.
 
 Markdown: pass issue descriptions through unchanged, so bold actors, italic glossary terms and `### US-NN` headings reach GitLab as written. Always give the body as a file (`--description-file`) or on stdin; never build it inside a shell-escaped string.
 

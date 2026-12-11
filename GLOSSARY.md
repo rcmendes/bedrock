@@ -15,7 +15,7 @@ What one **Actor** gets, written as a `### US-NN <title>` heading inside the spe
 _Avoid_: user story file, story issue, requirement
 
 **Actor**:
-Who a story is written for, marked in **bold** at every occurrence in the story. Glossary terms are marked in *italic* the same way.
+Who a story is written for: the "As a" part of a story.
 _Avoid_: user, persona, role
 
 ### Implementing
