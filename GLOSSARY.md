@@ -47,3 +47,25 @@ _Avoid_: Orbit extras, lease mode
 **Verify command**:
 The one command per repo that proves a change is green (typecheck and tests).
 _Avoid_: test command, CI command
+
+### Standards review
+
+**Standards file**:
+A document of rules for one programming language or one design profile. Bedrock ships some as presets; a project may supply its own.
+_Avoid_: style guide, lint config
+
+**Rule**:
+One entry in a standards file: a stable id, the rule in one sentence, why it exists, and a severity of hard or judgement.
+_Avoid_: check, guideline
+
+**Preset**:
+A standards file that bedrock ships and maintains, for a language or a design profile.
+_Avoid_: default rules, built-in
+
+**Design profile**:
+A language-agnostic standards file for a design stance the project chose, such as a rich domain model or ports and adapters. A project opts in; none applies by default.
+_Avoid_: architecture style, pattern pack
+
+**Finding**:
+One place where the code breaks a rule, reported with the rule id, the location and the quoted lines, and ranked with a recommended fix. The user approves or rejects it.
+_Avoid_: violation, issue
