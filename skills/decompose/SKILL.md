@@ -58,7 +58,7 @@ Marking follows `story-format.md`. Ticket titles stay plain text.
 
 Ticket checks are the checks that prove this ticket done beyond the repo's verify command (a command to run, a state to observe). Write them only when the `ticket checks` operation applies; they do not replace the acceptance criteria.
 
-Set `touches` only when you know the expected paths (relative to the ticket's repo; a directory covers its children). Keep paths and code snippets out of the body; they go stale. Exception: a prototype's decision-rich snippet (state machine, schema, type shape), noted as coming from a prototype.
+Set `touches` only when you know the expected paths (relative to the ticket's repo; a directory covers its children): derive them from the repo's layout and the spec, as the paths the ticket's slice is expected to edit. Without `publish batch` but with the `properties` capability, set it per issue after `create child` through the adapter's touches operation. Keep paths and code snippets out of the body; they go stale. Exception: a prototype's decision-rich snippet (state machine, schema, type shape), noted as coming from a prototype.
 
 ## Self-check before publishing
 

@@ -99,7 +99,7 @@ Publish a whole breakdown as one all-or-nothing commit instead of one command pe
 ### touches
 Requires capability: properties
 
-The paths a ticket expects to edit, relative to its repo (a directory covers its children), as the `touches` property: `"properties": {"touches": {"paths": ["src/auth"]}}` in the ticket's batch `add`, or `orbit property set <key> touches --value '{"paths": ["src/auth"]}'` on an existing issue. Set it only when the paths are known.
+The paths a ticket expects to edit, relative to its repo (a directory covers its children), as the `touches` property: `"properties": {"touches": {"paths": ["src/auth"]}}` in the ticket's batch `add`, or `orbit property set <key> touches --value '{"paths": ["src/auth"]}'` on an existing issue, which is how to set it per issue after `create child` when `publish batch` is not used. Set it only when the paths are known.
 
 ### ticket checks
 Requires capability: batch
@@ -109,7 +109,7 @@ Checks that prove one ticket is done, beyond the repo's verify command, as Orbit
 ### event history
 Requires capability: workflow
 
-One ticket's event timeline, oldest first: `orbit history <key> --json`; `data.events` lists `type`, `verb`, `actor`, `at` and `data` (the status change as `from` and `to`). Verbs: `claim` (an `issue.assigned` event with a different `assignee.to` than `from` is a takeover), `submit`, `review` (back to `in_progress` is request-changes), `ask`, `answer`, `reopen`, `done`. Reasons and blocker text are in the ticket's comments and checkpoint, not in the events. Orbit lists no history capability: `workflow` is the nearest one, and an Orbit without the command fails; treat that failure as the capability being absent and take the path without it.
+One ticket's event timeline, oldest first: `orbit history <key> --json`; `data.events` lists `type`, `verb`, `actor`, `at` and `data` (the status change as `from` and `to`). Verbs: `claim` (an `issue.assigned` event with a different `assignee.to` than `from` is a takeover; a `claim` after a lapsed lease with no `release` is a stale lease), `release`, `submit`, `review` (back to `in_progress` is request-changes), `ask`, `answer`, `reopen` (reopen after done), `done`. Reasons and blocker text are in the ticket's comments and checkpoint, not in the events. Orbit lists no history capability: `workflow` is the nearest one, and an Orbit without the command fails; treat that failure as the capability being absent and take the path without it.
 
 ## Conventions
 
