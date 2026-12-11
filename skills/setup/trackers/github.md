@@ -2,15 +2,19 @@
 
 Access: the `gh` CLI, version 2.94.0 or newer (the release that added `--parent` and `--blocked-by`; verified on 2.106). Sub-issues need github.com or GHES 3.17+, and blocked-by relationships need GHES 3.19+. Required setting: `github_repo` (`org/repo`), the one repo that holds every issue, because work can span several repos. Pass it as `--repo <github_repo>` on every call.
 
+Body limit: unverified (believed ~65,536 characters). GitHub's docs do not state it; the API error "Body is too long (maximum is 65536 characters)" is the only evidence found. Applies to the spec issue body, which holds every story. Specify reads this line for its size check.
+
+Markdown: bodies pass through unchanged, so bold, italic and `### US-NN` headings render on GitHub. Always use `--body-file`; never shell-escape, flatten or re-wrap the body, and never pass long bodies through `--body`.
+
 Label rule: before any `--label` or `--add-label`, check that the label exists with `gh label list --repo <github_repo>`. When one is missing, report it and ask the user (or offer to create it, on the user's yes); never create a label silently with `gh label create`.
 
 ## Operations
 
 ### create slice parent
-`gh issue create --repo <github_repo> --title ... --body ...`. Keep the issue number as the parent reference. Use `--body-file` for long bodies.
+`gh issue create --repo <github_repo> --title ... --body-file <file>`. Creates the spec issue; its body holds the stories as inline `### US-NN` headings. Keep the issue number as the parent reference. Stories are never separate issues.
 
 ### create child
-`gh issue create --parent <n>` with the kind label: it attaches the new issue as a sub-issue.
+Tickets only: `gh issue create --parent <n> --body-file <file>` with the kind label attaches the new ticket as a sub-issue. Do not use it for stories.
 
 ### link blocker
 Use the native relationship: `gh issue create --blocked-by <n>` for a new issue, or `gh issue edit <m> --add-blocked-by <n>` for an existing one Also add the edge label (`names.edge.<snapshot|merge|release>`) to the blocked issue with `gh issue edit --add-label`.
