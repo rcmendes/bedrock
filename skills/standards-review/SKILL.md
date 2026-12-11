@@ -12,9 +12,9 @@ Review code against **standards files**, rank the **findings**, and let the user
 
 ## Read first
 
-- `docs/agents/layout.md` (contexts, `standards`, `design`). If it is missing, tell the user to run `/bedrock:setup` and stop.
+- `docs/agents/layout.md` (contexts, `standards`, `design`). If it is missing, point the user at `/bedrock:setup`, then continue with this skill's fallback: one context at the repo root, presets for every detected language, and no design profile; say in the report that the fallback was used because `layout.md` is missing.
 - `docs/agents/issue-tracker.md` (tracker operations), needed only to file tickets. If it is missing, run the review anyway and say at step 5 that tickets cannot be filed until `/bedrock:setup` has run.
-- The glossary of each repo or context the review touches (`GLOSSARY.md`, or the path `layout.md` gives), so findings and tickets use the project's terms.
+- The glossary of each repo or context the review touches (`GLOSSARY.md`, or the path `layout.md` gives), so findings and tickets use the project's terms. With no `layout.md`, read `GLOSSARY.md` at the repo root when it exists.
 - `docs/agents/standards-decisions.md`, if it exists.
 - `format.md`. If it cannot be read, say so and stop.
 
@@ -31,7 +31,7 @@ Make a list of the files in scope. Skip generated and vendored files (lock files
 
 ## 2. Load the standards
 
-For each file in scope, find its context from `layout.md` (the context whose `path` holds it; the workspace level in a single repo). Read that context's `standards` and `design` keys, or the workspace ones when the context has none, exactly as `format.md` defines.
+For each file in scope, find its context from `layout.md` (the context whose `path` holds it; the workspace level in a single repo). When `layout.md` is missing, use the fallback context named above. Read that context's `standards` and `design` keys, or the workspace ones when the context has none, exactly as `format.md` defines; with no `layout.md`, both keys are absent.
 
 1. **Languages**: detect each file's language from its extension (the extensions `format.md` lists, or the `extensions` a custom entry gives). Files with no known language are not reviewed by language rules.
 2. **Load, per language**: the preset `presets/<language>.md`, the custom files the key names, and combine them by id with `mode` and overriding as `format.md` describes. No `standards` key means the preset of every detected language.
@@ -70,7 +70,7 @@ Where the lists go:
 - **Change, ref, paths**: both lists in the report.
 - **`all`**: the report holds the ranked list's top 30 and the counts; the full structured and ranked lists are written to `.scratch/standards-review/<date>-<scope>.md` (the scratchpad when the repo has no `.scratch/`), and the report names the path.
 
-Also in the report: scope and file count, languages and profiles applied, languages skipped, and how many findings the decisions file removed.
+Also in the report: scope and file count, whether `layout.md` was missing and the fallback was used, languages and profiles applied, languages skipped, and how many findings the decisions file removed.
 
 ## 5. Approval
 
