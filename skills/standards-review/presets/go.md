@@ -2,7 +2,7 @@
 
 Sources: Effective Go (https://go.dev/doc/effective_go), Go Code Review Comments (https://go.dev/wiki/CodeReviewComments), and the Go Blog posts cited per rule. What `gofmt`, `go vet` and the compiler enforce is left out.
 
-Drafted from official documentation; has not been run on a planted case and has not been reviewed by the owner.
+Drafted from official documentation; run once on a planted case (see the README status), not yet on a real project, and not yet reviewed by the owner.
 
 ### GO-01 Every error is handled
 **Rule**: An error result is checked and then handled or returned; it is never discarded with `_`.

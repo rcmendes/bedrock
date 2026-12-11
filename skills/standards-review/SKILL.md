@@ -12,7 +12,8 @@ Review code against **standards files**, rank the **findings**, and let the user
 
 ## Read first
 
-- `docs/agents/layout.md` (contexts, `standards`, `design`) and `docs/agents/issue-tracker.md` (tracker operations). If either is missing, tell the user to run `/bedrock:setup` and stop.
+- `docs/agents/layout.md` (contexts, `standards`, `design`). If it is missing, tell the user to run `/bedrock:setup` and stop.
+- `docs/agents/issue-tracker.md` (tracker operations), needed only to file tickets. If it is missing, run the review anyway and say at step 5 that tickets cannot be filed until `/bedrock:setup` has run.
 - The glossary of each repo or context the review touches (`GLOSSARY.md`, or the path `layout.md` gives), so findings and tickets use the project's terms.
 - `docs/agents/standards-decisions.md`, if it exists.
 - `format.md`. If it cannot be read, say so and stop.
@@ -41,15 +42,15 @@ Rules whose severity is `off` are dropped.
 
 ## 3. Review
 
-Facts from the code come from sub-agents that return summaries, not file contents. Run one sub-agent per context-and-language group, in parallel and in the foreground (batch large groups by folder). Give each:
+Facts from the code come from sub-agents that return summaries, not file contents. Review a group inline, with the same brief, when it has about 10 files or fewer or when you are yourself a sub-agent. Otherwise run one sub-agent per context-and-language group, in parallel and in the foreground (batch large groups by folder). Give each:
 
 - the files to read, the rules that apply to them (id, rule, why, severity, any `Check`), and, for design profiles, the language's `In <language>` lines;
-- the brief: "Report every place a file breaks a rule. For each: rule id, file, line range, the quoted lines (at most 5), and one sentence on how it breaks the rule. Report a rule only where the code visibly breaks it; do not guess. For a `hard` design rule, run its `Check` and report only if the check fails. Report nothing for code the rule does not cover."
+- the brief: "Report every place a file breaks a rule. For each: rule id, file, line range, the quoted lines (at most 5), and one sentence on how it breaks the rule. Report a rule only where the code visibly breaks it; do not guess. In the `change` and ref scopes report only code on lines the change adds or modifies; in `paths` and `all`, whole files. For a `hard` design rule, run its `Check` and report only if the check fails. Report nothing for code the rule does not cover."
 
 Then:
 
 - **Drop remembered rejections.** Skip a finding whose rule id and file match an entry in `docs/agents/standards-decisions.md`. Count them and say how many were skipped; do not list them.
-- **Dedupe.** The same rule at the same lines is one finding.
+- **Dedupe.** The same rule at the same lines is one finding. Two different rules on the same lines with the same fix stay as separate rows in the structured list and become one number in the ranked list that names both rule ids.
 
 ## 4. Produce the two lists
 
@@ -60,6 +61,7 @@ Then:
 1. Severity: `hard` above `judgement`.
 2. Spread: how many places in scope break the same rule; a rule broken in many places ranks above one broken once. Findings of one rule can be grouped under one number if the same fix applies to all; the places stay listed.
 3. Cost to fix: cheaper fixes first.
+4. Tie: file path, then rule id.
 
 The ranking is advisory. The reason shown is the user's handle to reorder it.
 
@@ -74,7 +76,7 @@ Also in the report: scope and file count, languages and profiles applied, langua
 
 Ask for a decision on each finding in the ranked list, never in bulk without a say: the user approves or rejects every number, or says "approve all" or "reject the rest" explicitly. Wait. For `all`, decide over the top 30 and offer the next 30 on request.
 
-- **Approved**: file one ticket per finding (or per grouped number) through the operations in `docs/agents/issue-tracker.md`, by name: `create child` with the finding's title, a body of the rule id and its rule, the places with quoted lines, the recommended fix and an acceptance checklist ("the rule no longer breaks at these places"), then `set kind` to `agent`. There is no spec, so omit the parent unless the adapter requires one and the user names it. Never move code or change status. Report each ticket's reference.
+- **Approved**: if `docs/agents/issue-tracker.md` is missing, say tickets cannot be filed until `/bedrock:setup` has run, and stop here. Otherwise file one ticket per finding (or per grouped number) through the operations in `docs/agents/issue-tracker.md`, by name: `create child` with the finding's title, a body of the rule id and its rule, the places with quoted lines, the recommended fix and an acceptance checklist ("the rule no longer breaks at these places"), then `set kind` to `agent`. There is no spec, so omit the parent unless the adapter requires one and the user names it. Never move code or change status. Report each ticket's reference.
 - **Rejected**: ask once, as one batched question for all rejected findings, listing them by number. For each, the user picks:
   1. **Not now** (the default): do nothing; it can come up again.
   2. **Remember here**: add an entry to `docs/agents/standards-decisions.md`, in `format.md`'s entry format, with the date and the user's reason. Ask for the reason; do not write one for them.

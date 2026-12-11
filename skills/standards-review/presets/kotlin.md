@@ -2,7 +2,7 @@
 
 Sources: the Kotlin coding conventions and the Kotlin library authors' guidelines (API guidelines) on kotlinlang.org, plus the language docs for the features a rule relies on. Each rule names its page.
 
-Drafted from official documentation and has not been run on a planted case.
+Drafted from official documentation and run once on a planted case (see the README status), not yet on a real project. The owner reviews it before it ships.
 
 ### KT-01 Collections are declared with read-only types
 **Rule**: A collection property or variable is declared as `List`, `Set`, `Map` or `Collection` and built with `listOf`, `setOf` or `mapOf`, not `arrayListOf` or `mutableListOf`, unless it is mutated.

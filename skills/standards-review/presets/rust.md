@@ -1,7 +1,7 @@
 # Rust standards
 
 Sources: the Rust API Guidelines (https://rust-lang.github.io/api-guidelines/), the Clippy lint index and lint groups (https://clippy.rust-lang.org/master/index.html, https://doc.rust-lang.org/clippy/lints.html) and The Rust Programming Language book. Only lints outside Clippy's default set are used (pedantic and restriction); rustfmt and the compiler's warnings are not repeated here.
-Drafted from official documentation; not yet run on a planted case. The owner reviews it before it ships. Rules about public items apply to library crates and to the public surface of a workspace crate that others depend on.
+Drafted from official documentation; run once on a planted case (see the README status), not yet on a real project. The owner reviews it before it ships. Rules about public items apply to library crates and to the public surface of a workspace crate that others depend on.
 
 ### RS-01 Newtypes separate values that mean different things
 **Rule**: A value with its own meaning (an id, an amount in a unit, a validated string) is wrapped in a newtype instead of passed as a bare `u64`, `f64` or `String`.
