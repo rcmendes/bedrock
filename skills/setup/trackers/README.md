@@ -14,6 +14,8 @@ Every adapter defines the same operations (`orbit.md` also carries the four sect
 | `local.md` | files under `.scratch/<feature>/` |
 | `other.md` | the user's own description |
 
+`orbit.policy-rules.md` is not an adapter: it holds the Board policy rules that setup offers once, after work tracking is accepted on Orbit.
+
 The GitLab adapter is written from the `glab` docs and untested.
 
 A tracker that supports work tracking may also ship `<tracker>.work-tracking.md` (today only `orbit.work-tracking.md`). Setup copies it to `docs/agents/work-tracking.md` when the user opts in. Its operations: claim, claim in worktree, heartbeat, checkpoint, ask, answer, finish, takeover. It also has an `## Optional operations` section (claim without overlap, submit, review verdict), gated as below with `docs/agents/work-tracking.md` as the project's copy. An optional operation may add one condition on the same `orbit capabilities --json` output, stated in its section.
