@@ -45,16 +45,17 @@ Rules whose severity is `off` are dropped.
 Facts from the code come from sub-agents that return summaries, not file contents. Review a group inline, with the same brief, when it has about 10 files or fewer or when you are yourself a sub-agent. Otherwise run one sub-agent per context-and-language group, in parallel and in the foreground (batch large groups by folder). Give each:
 
 - the files to read, the rules that apply to them (id, rule, why, severity, any `Check`), and, for design profiles, the language's `In <language>` lines;
-- the brief: "Report every place a file breaks a rule. For each: rule id, file, line range, the quoted lines (at most 5), and one sentence on how it breaks the rule. Report a rule only where the code visibly breaks it; do not guess. In the `change` and ref scopes report only code on lines the change adds or modifies; in `paths` and `all`, whole files. For a `hard` design rule, run its `Check` and report only if the check fails. Report nothing for code the rule does not cover."
+- the brief: "Report every place a file breaks a rule. For each: rule id, file, line range, the quoted lines (at most 5), and one sentence on how it breaks the rule, and your confidence that it is a true breach: `high`, `medium` or `low`. Report a rule only where the code visibly breaks it; do not guess. In the `change` and ref scopes report only code on lines the change adds or modifies; in `paths` and `all`, whole files. For a `hard` design rule, run its `Check` and report only if the check fails. Report nothing for code the rule does not cover."
 
 Then:
 
 - **Drop remembered rejections.** Skip a finding whose rule id and file match an entry in `docs/agents/standards-decisions.md`. Count them and say how many were skipped; do not list them.
+- **Trim noise.** Drop every `low` finding: you are highly confident it is not a true breach. Typical cases are a rule about a different kind of code than the one flagged (a construction rule on a private plain-data struct, an argument rule on a field or on a single `bool`, a public-API rule on an internal target) and code the change did not touch. Keep `medium` and `high` findings, and any `hard` finding whose `Check` failed. Count the dropped findings and name each in one short clause (rule id, file, why) in a "Trimmed as noise" line of the report, so the user can overrule; keep them out of both lists.
 - **Dedupe.** The same rule at the same lines is one finding. Two different rules on the same lines with the same fix stay as separate rows in the structured list and become one number in the ranked list that names both rule ids.
 
 ## 4. Produce the two lists
 
-**Structured list**: every finding, one row each, with: rule id, file, line range, the quoted lines, severity, and the profile (the preset or custom file it came from, or the design profile). Findings in a design profile are marked with its name; language findings with the language.
+**Structured list**: every finding that survived step 3, one row each, with: rule id, file, line range, the quoted lines, severity, and the profile (the preset or custom file it came from, or the design profile). Findings in a design profile are marked with its name; language findings with the language.
 
 **Ranked list**: the same findings in this order, each with a number, the reason it ranks where it does, and a **recommended fix** in one or two sentences (what to change, never a patch):
 
@@ -70,7 +71,7 @@ Where the lists go:
 - **Change, ref, paths**: both lists in the report.
 - **`all`**: the report holds the ranked list's top 30 and the counts; the full structured and ranked lists are written to `.scratch/standards-review/<date>-<scope>.md` (the scratchpad when the repo has no `.scratch/`), and the report names the path.
 
-Also in the report: scope and file count, whether `layout.md` was missing and the fallback was used, languages and profiles applied, languages skipped, and how many findings the decisions file removed.
+Also in the report: scope and file count, whether `layout.md` was missing and the fallback was used, languages and profiles applied, languages skipped, how many findings the decisions file removed, and the "Trimmed as noise" line.
 
 ## 5. Approval
 
