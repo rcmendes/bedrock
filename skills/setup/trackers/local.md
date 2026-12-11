@@ -4,27 +4,30 @@ Access: files only. Nothing to install. Everything lives under `.scratch/<featur
 
 ```
 .scratch/<feature>/
-├── spec.md          # links to stories/, never inlines them
-├── stories/         # one file per user story: US-01-<slug>.md
+├── spec.md          # the whole spec, user stories inline as "### US-01 <title>" headings
 ├── issues/          # one file per ticket: 01-<slug>.md, numbered in dependency order
-└── README.md        # generated table of every story and ticket with status
+└── README.md        # generated table of every ticket with status
 ```
 
-**Writing `README.md`.** Read it first if it exists; never overwrite it unread. The generated table sits between `<!-- bedrock:table -->` and `<!-- /bedrock:table -->`; rewrite only what is between those markers and keep everything else. If the file exists without the markers, keep its text, append the markers and table at the end, and tell the user. Create the file with the markers only when it does not exist. Table columns, in order: `id`, `title`, `type`, `status`, `kind`, `repo`, `parent`; one row per story, then per ticket in file order; leave a cell empty when the field is absent.
+There is no `stories/` folder and no story files: a story is a heading in `spec.md`.
 
-Every story and ticket file starts with YAML front matter. The agent edits it directly and keeps the keys in this order.
+**Body limit:** none. The local tracker records no limit, so `specify` skips its size check.
+
+**Writing `README.md`.** Read it first if it exists; never overwrite it unread. The generated table sits between `<!-- bedrock:table -->` and `<!-- /bedrock:table -->`; rewrite only what is between those markers and keep everything else. If the file exists without the markers, keep its text, append the markers and table at the end, and tell the user. Create the file with the markers only when it does not exist. Table columns, in order: `id`, `title`, `type`, `status`, `kind`, `repo`, `parent`; one row per ticket in file order, with the parent story id (`US-NN`) in `parent`; leave a cell empty when the field is absent.
+
+Every ticket file starts with YAML front matter. The agent edits it directly and keeps the keys in this order.
 
 ```yaml
 ---
-id: 01-export-endpoint     # ticket: file name without extension; story: its number, e.g. US-01
+id: 01-export-endpoint     # file name without extension
 title: Export endpoint
-type: ticket               # story | ticket
+type: ticket               # always ticket
 status: todo               # todo | running | blocked | done | merged
 kind: agent                # agent | human
 repo: api                  # name from docs/agents/layout.md; omit for a human ticket with no repo
 spec: export-statements    # the feature folder
-parent: US-01              # story id (front-matter id, not the file name) of the main story; omit for a story
-delivers: []               # other story ids (US-NN) this ticket also completes
+parent: US-01              # US-NN id of the main story: a heading in spec.md
+delivers: []               # other US-NN story ids (headings in spec.md) this ticket also completes
 blocked_by: []             # list of {id, type}; type is snapshot | merge | release
 after: []                  # soft precedence, ids
 ships_with: ""             # group name; tickets that must merge together
@@ -41,10 +44,10 @@ Set `updated_at` on every write. A ticket is **ready** when its status is `todo`
 ## Operations
 
 ### create slice parent
-Create `.scratch/<feature>/` with `spec.md`. The folder is the parent reference.
+Create `.scratch/<feature>/` with `spec.md`, which holds the stories inline. The folder is the parent reference.
 
 ### create child
-Write the file under `issues/` (ticket) or `stories/` (story) with the front matter above, then the body: What to build, then a `- [ ]` acceptance checklist. Number tickets from `01` in dependency order.
+Write the ticket file under `issues/` with the front matter above, then the body: What to build, then a `- [ ]` acceptance checklist. The body is written as given: Markdown (bold, italic, lists) passes through untouched, nothing is escaped or flattened. Number tickets from `01` in dependency order.
 
 ### link blocker
 Add `{id, type}` to `blocked_by` in the blocked ticket.
@@ -74,7 +77,7 @@ Read the file. To list work, scan `issues/*.md` front matter.
 Append a line under a `## Comments` heading at the end of the file.
 
 ### ticket reference
-The id: for a ticket, the file name without extension (`01-export-endpoint`); for a story, its number (`US-01`, from `US-01-<slug>.md`). `parent` and `delivers` use the story id.
+A ticket's id is its file name without extension (`01-export-endpoint`). `parent` and `delivers` use story ids (`US-01`), which are the `### US-01 <title>` headings in `spec.md`; a story has no file or id of its own beyond that heading.
 
 ## Default names
 
