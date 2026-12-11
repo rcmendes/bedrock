@@ -69,3 +69,9 @@ _Avoid_: architecture style, pattern pack
 **Finding**:
 One place where the code breaks a rule, reported with the rule id, the location and the quoted lines, and ranked with a recommended fix. The user approves or rejects it.
 _Avoid_: violation, issue
+
+### Retro
+
+**Retro**:
+A look back over one spec, across all its repos and sessions, that ranks improvements to the agent's environment (not the code), built from the tracker's event history when it has one and from comments and session logs otherwise. It presents a list and writes nothing unless asked.
+_Avoid_: post-mortem, review

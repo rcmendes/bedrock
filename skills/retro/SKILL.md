@@ -1,0 +1,53 @@
+---
+name: retro
+description: "Retrospective on one spec across all its repos and sessions: ranks improvements to the agent's environment under the stock retro's categories plus Spec and decomposition, using the tracker's event history when it has one. Writes nothing unless asked. Use after a spec ships, or when the user asks for a retro of a spec."
+disable-model-invocation: true
+---
+
+# Retro
+
+Look back over one spec and rank improvements to the coding agent's **environment** (not the code), so the next spec starts better. The stock `retro` stays the tool for one session.
+
+Adapted from mattpocock/skills (`retro`), MIT License.
+
+## Read first
+
+- `docs/agents/layout.md` (repos and paths) and `docs/agents/issue-tracker.md`. If one is missing, tell the user to run `/bedrock:setup` and stop.
+- The spec the user names. With no argument, ask which spec. The retro never guesses one.
+
+## Rules
+
+- Read-only. Write nothing to the tracker or any repo (no comment, label, ticket or file) unless the user asks after step 5.
+- Use the optional operations "spec rollup" and "event history" only as `skills/setup/trackers/README.md` ("Optional operations") says. Without them, step 2 takes the fallback path with no error.
+
+## 1. Collect the spec's tickets
+
+Expand the spec to its tickets as `/bedrock:ship` step 1 does (local: the `.scratch/<feature>/issues/` files; remote: the spec issue's children), keeping every status, and note each ticket's `repo`. With the optional operation "spec rollup", take the totals from it.
+
+## 2. Gather the evidence
+
+**With "event history"**: run it for each ticket and map each event to the category it points at. A per-event count is the evidence; read the ticket's comments (the adapter's "fetch") only for the reason behind an event.
+
+| Event | Category |
+|---|---|
+| request-changes verdict, or more than one submit | Coding standards, and Automated checks when a check could have caught it |
+| ask (and its answer) | Spec and decomposition |
+| takeover, or a claim whose lease went stale | Tool economy |
+| reopen after done | Automated checks |
+| blocker or waiting-on link open more than a day, or still open | Information access |
+
+**Without it** (the tracker has no event history, or the operation failed): read each ticket's comments and status through the adapter's "fetch" and map what they say to the same categories (a reviewer asking for changes, a question to the user, a ticket that changed hands, a reopened ticket, a stated blocker). Say once in the report that history was not available. This is the normal path on every tracker but Orbit.
+
+**Session logs, on every tracker**: events cannot show expensive tool calls or slow searches. Search the session logs on this machine for the spec's sessions (Claude Code keeps them under `~/.claude/projects/`, one folder per repo path; match on the spec reference, ticket references and branch names) and read them for Navigation, Tool economy, No-ops and Information access candidates. If none are found, say so and go on.
+
+## 3. Find the candidates
+
+Group the evidence under the stock `retro`'s categories (Navigation, Automated checks, Coding standards, Global AGENTS.md, Tool economy, No-ops, Information access) plus **Spec and decomposition**: where the spec or the breakdown caused rework, questions or blocked tickets (a vague acceptance criterion, a missing edge, a ticket too large for one context). Apply the stock `retro`'s guidance for each category, including its mechanical-versus-judgement rule for coding standards. A candidate names the category, the tickets and repos it came from, the events or log lines that show it, and one suggested change to the environment.
+
+## 4. Rank
+
+Order the candidates by how many tickets they touched, then how many events or log lines support them, then the cheaper fix first; break ties by category, in the order of step 3. Give each its reason for ranking where it does.
+
+## 5. Present, then stop
+
+Show the ranked list, the evidence source (event history, comments, session logs) and the tickets read. Then ask which, if any, the user wants filed or written; file or write only those, through the adapter's `create child` for tickets. File nothing otherwise.
