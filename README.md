@@ -29,7 +29,6 @@ claude --plugin-dir /path/to/bedrock
 | `/bedrock:boot` | Read-only. Loads every repo's glossary and ADR folder from `layout.md`, `workspace.yaml` and `GLOSSARY-MAP.md`, and reports where they disagree. |
 | `/bedrock:grill` | Wrapper over Pocock's `grilling` and `domain-modeling`: loads the layout first, then sends glossary terms and ADRs to the right repo's folders. |
 | `/bedrock:specify` | Turns the conversation into a spec. Each user story is its own file or tracker issue, and the spec holds only links. Adds Threat Model, Non-functional Requirements and Acceptance Criteria sections. |
-| `/bedrock:spec-view` | Shows a spec and its linked stories as one document. Read-only, with an optional generated `spec.full.md`. |
 | `/bedrock:decompose` | Breaks a spec into one-repo tracer-bullet tickets with typed edges (`merge` by default, `snapshot` and `release` only with a reason), human vs agent kinds, and story coverage. |
 | `/bedrock:implement` | Builds work test-first in an isolated worktree or branch (`isolation` in `layout.md`), runs the `verify` command, commits, then runs `code-review`. Two modes: ticket mode builds one ticket (or work you describe); spec mode builds a whole spec across its tickets and repos, one integration branch per repo, and opens one draft PR per repo. Human tickets are never given to an agent. |
 | `/bedrock:ship` | Opens the draft PRs for a finished spec or ticket set: one per repo, in merge order from the tickets' blocking edges, with developer-oriented bodies and sibling PRs linked. |
