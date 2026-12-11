@@ -2,7 +2,7 @@
 
 A sturdier setup layer for [Matt Pocock's engineering skills](https://github.com/mattpocock/skills). It does the same job with more underneath: more issue trackers, multi-repo workspaces, configurable glossary and ADR locations, specs that hold their user stories inline, and tickets with typed blocking edges.
 
-Bedrock sits beside Pocock's plugin, it does not replace it. Skills it doesn't change (`tdd`, `grilling`, `domain-modeling`, `code-review`, `prototype`, `retro`, `research`, ...) are his, and bedrock points at them.
+Bedrock sits beside Pocock's plugin, it does not replace it. Skills it doesn't change (`tdd`, `grilling`, `domain-modeling`, `code-review`, `prototype`, `research`, ...) are his, and bedrock points at them.
 
 ## Install
 
@@ -60,7 +60,7 @@ Files under `.scratch/<feature>/`: `spec.md` (the whole spec, with user stories 
 
 ## Coming from kinetic
 
-Skill names carry over where the job is the same (`specify`, `decompose`, `grill`, `setup`), but bedrock has no CLI, run directories, state files or gates. Nothing migrates automatically; here is what to do with each piece.
+Kinetic is retired and Bedrock replaces it. Skill names carry over where the job is the same (`specify`, `decompose`, `grill`, `setup`), and kinetic's `ask` and `retro` map to `/bedrock:ask` and `/bedrock:retro`, but bedrock has no CLI, run directories, state files or gates. Nothing migrates automatically; here is what to do with each piece.
 
 **Open runs.** Finish them in kinetic, or stop where they are. Bedrock cannot read `runs/<run-id>/` or its `.kinetic/state.json`. To continue the work in bedrock, take the spec and the open tickets (see below) and run `/bedrock:decompose` on the spec, or start from the tickets that are already in your tracker.
 
@@ -70,7 +70,7 @@ Skill names carry over where the job is the same (`specify`, `decompose`, `grill
 - GitHub, GitLab, Jira, Linear and Orbit tickets stay where they are. Point the matching adapter at the same repo, project or Board and bedrock reads them. Keep the label and status names the same, or set the adapter's `names` to what your tickets already use.
 - Local-tracker tickets (`<run_dir>/issues/NN-<repo>-<slug>.md`) are a view of kinetic state, not a source of truth, and bedrock's local tracker uses a different layout (`.scratch/<feature>/`, see below). Copy the bodies you still need, or publish them to a real tracker.
 
-**Skills with no bedrock version.** `map`, `discover`, `run`, `cleanup`, `catalog-*`, `bare-*`, `doctor`, `status`, `update`, `start` and `ask` are dropped: they depend on run directories and state, or something else already does the job (`boot`, `setup`, Pocock's `tdd`, `claude plugin update`). `implement` is back as `/bedrock:implement`, without run directories or state files.
+**Skills with no bedrock version.** `map`, `discover`, `run`, `cleanup`, `catalog-*`, `bare-*`, `doctor`, `status`, `update` and `start` are dropped: they depend on run directories and state, or something else already does the job (`boot`, `setup`, Pocock's `tdd`, `claude plugin update`). `implement` is back as `/bedrock:implement`, without run directories or state files.
 
 ## Status
 
