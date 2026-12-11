@@ -40,7 +40,7 @@ Orbit has its own workflow, so status is native, not a label.
 - `todo`: `orbit reopen <key>` if done or cancelled; `orbit transition <key> promote` if deferred.
 - `running`: `orbit assign <key> --to <name> --kind agent` (no lease) or `orbit claim <key> --by <name>` (lease; then `orbit heartbeat`).
 - `done` and `merged`: `orbit done <key> --by <name> --comment "<note>"`. A parent with open children is refused; never use `--force`, it cancels the children.
-- `blocked`: add the blocker with `link blocker` when it is another issue. For anything else, `orbit transition <key> defer` and comment why; undo with `promote`.
+- `blocked`: add the blocker with `link blocker` when it is another issue. For anything else, use `block on external` when the project's copy has it and the Board reports it; otherwise `orbit transition <key> defer` and comment why (undo with `promote`).
 
 ### assign to user
 `orbit assign <key> --to <user>`. The default kind is `human`, which fits human tickets.
@@ -60,7 +60,10 @@ If `--parent` is refused as `INVALID_TYPE`, the Board's hierarchy differs: read 
 
 ## Optional operations
 
-None.
+### block on external
+Requires capability: links
+
+For a `blocked` status whose blocker is not another issue (a vendor, a decision, a date): `orbit link add <key> --type waiting-on --external "<system>:<id>" --url <url>` (`--url` optional). The issue leaves `orbit ready` while the link stands, and is not deferred or commented. Clear it with `orbit link remove <key> --type waiting-on --external "<system>:<id>"`; the issue returns to `orbit ready`. Use this in place of the defer-and-comment path in `move status`.
 
 ## Conventions
 
