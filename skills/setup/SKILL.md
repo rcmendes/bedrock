@@ -32,6 +32,8 @@ Prompt-driven, not a script: explore, present, confirm, then write. Lead every q
 
 **F. Work tracking.** Offer only when B is `orbit`, `orbit` is on PATH, and `orbit capabilities --json` returns `ok` with `lease` among its capabilities. Otherwise skip this section without a word. Ask once: "Record claims, checkpoints and questions in the tracker while tickets are built? (recommended: yes)". On no, write nothing.
 
+**F2. Review policy rules.** Ask only when F was accepted on Orbit, `orbit capabilities --json` returns `ok`, lists `policy`, and lists `submit`, `approve` and `request_changes` under `data.workflow.transitions`, and the Board's `config.toml` does not already hold all four `bedrock-*` rules of `trackers/orbit.policy-rules.md`. Otherwise skip it without a word. Ask once: "Add Board rules so the reviewer must differ from the author, approval needs evidence, and a review-attempt cap escalates to a person? (opt-in, default no)". On yes, ask the cap (default 3). On no, write nothing.
+
 **G. Standards.** What `/bedrock:standards-review` checks code against. Three questions, in order; for `multi-repo` and `monorepo` ask them for each context, and say so when answers match.
 
 1. **Languages.** Detect them from the context's file extensions (those with a preset are listed in `skills/standards-review/format.md`). Recommend the shipped preset for each detected language and accept it by default.
@@ -84,6 +86,10 @@ Only when D ran.
 ### `docs/agents/work-tracking.md`
 
 Only when F was accepted. Copy `trackers/<tracker>.work-tracking.md` (`orbit.work-tracking.md`) verbatim, every operation included; skills follow its operations by name (claim, claim in worktree, heartbeat, checkpoint, ask, answer, finish, takeover), plus its Optional operations (claim without overlap, submit, review verdict). Its absence means work tracking is off.
+
+### Board `config.toml` policy rules
+
+Only when F2 was accepted. Never part of the project repo: the file is the Board's `config.toml` (`data.discovery.root` of `orbit doctor --json`, plus `/config.toml`). Take the four rules from `trackers/orbit.policy-rules.md` with `<cap>` filled in, skip any whose name is already in the file, show the lines to append as a diff, and append them only after the user confirms. Run `orbit doctor --json` afterwards; a `CONFIG_ERROR` means the file is invalid, so restore it from the diff and tell the user. Never edit Orbit's issue files.
 
 ### Root pointers
 
