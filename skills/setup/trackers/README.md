@@ -2,7 +2,7 @@
 
 One file per tracker. `bedrock:setup` copies the chosen adapter's operations into the project's `docs/agents/issue-tracker.md` and records its settings there (for example `github_repo`, or `jira_project`).
 
-Every adapter defines the same operations, so skills never name a tracker: create spec, create child, link blocker, link after, link ships-with, link related, set kind, move status, assign to user, fetch, comment, ticket reference. Label and status names come from the adapter's "Default names" block.
+Every adapter defines the same operations (`orbit.md` also carries the four sections Pocock's stock skills look up by heading), so skills never name a tracker: create spec, create child, link blocker, link after, link ships-with, link related, set kind, move status, assign to user, fetch, comment, ticket reference. Label and status names come from the adapter's "Default names" block.
 
 | Adapter | Access |
 |---|---|
@@ -14,6 +14,25 @@ Every adapter defines the same operations, so skills never name a tracker: creat
 | `local.md` | files under `.scratch/<feature>/` |
 | `other.md` | the user's own description |
 
+`orbit.policy-rules.md` is not an adapter: it holds the Board policy rules that setup offers once, after work tracking is accepted on Orbit.
+
 The GitLab adapter is written from the `glab` docs and untested.
 
-A tracker that supports work tracking may also ship `<tracker>.work-tracking.md` (today only `orbit.work-tracking.md`). Setup copies it to `docs/agents/work-tracking.md` when the user opts in. Its operations: claim, claim in worktree, heartbeat, checkpoint, ask, answer, finish, takeover.
+A tracker that supports work tracking may also ship `<tracker>.work-tracking.md` (today only `orbit.work-tracking.md`). Setup copies it to `docs/agents/work-tracking.md` when the user opts in. Its operations: claim, claim in worktree, heartbeat, checkpoint, ask, answer, finish, takeover. It also has an `## Optional operations` section (claim without overlap, submit, review verdict), gated as below with `docs/agents/work-tracking.md` as the project's copy. An optional operation may add one condition on the same `orbit capabilities --json` output, stated in its section.
+
+## Optional operations
+
+An adapter may add an `## Optional operations` section after its required operations (before any Default names block). Each entry is a `### <name>` heading, like the required ones, and its first line declares the capability it needs:
+
+`Requires capability: <capability>`
+
+`<capability>` is a name `orbit capabilities --json` lists (Orbit is the only tracker with such a listing today). An adapter with no optional operations leaves the section empty, with the line `None.`
+
+Rule for every skill: use an optional operation only when both hold, otherwise behave exactly as without it, with no error and no mention to the user:
+
+1. the project's copy of the adapter (`docs/agents/issue-tracker.md`) has that operation, and
+2. the tracker reports the capability: for Orbit, `orbit capabilities --json` returns `ok` and lists it. A tracker with no such listing never reports one, so its optional operations stay unused.
+
+A project whose copy predates the operation, or a Board that does not report the capability, takes the existing path. Required operations are never gated.
+
+Setup copies the optional section with the rest of the adapter, and its re-run refresh picks up optional operations added later.

@@ -1,0 +1,52 @@
+---
+name: ask
+description: "Ask which skill or flow fits your situation. A router over Bedrock's skills and the stock ones: shows Bedrock's main flow, says where a Bedrock skill replaces a stock one, and given a spec suggests the next step. Use when you don't remember which skill to run."
+disable-model-invocation: true
+---
+
+# Ask
+
+You don't remember every skill, so ask. Read-only: it changes no file and runs no skill; it names the next one for you to run.
+
+Adapted from mattpocock/skills (`ask-matt`), MIT License.
+
+Before stating what a skill does or suggesting a step be skipped, read that skill's `SKILL.md`: the summaries here are for orientation only.
+
+## 1. Is the project set up?
+
+Check that `docs/agents/layout.md` exists. If it does not, the next step is `/bedrock:setup`: say so, name no other step, and stop.
+
+## 2. Given a spec, suggest the next step
+
+If the user names a spec, read its progress through `docs/agents/issue-tracker.md` and nothing else (no session logs, no repo state). Expand the spec to its tickets as `/bedrock:ship` step 1 does, with the adapter's "fetch" and every status kept; with the optional operation "spec rollup", take the counts from it. If the adapter gives no way to list them, ask the user for the ticket refs. Then:
+
+- **No tickets** → `/bedrock:decompose`.
+- **A non-empty frontier** (a `kind: agent` ticket that is not done and whose blockers are all satisfied, as `/bedrock:implement` step 3 defines it) → `/bedrock:implement`.
+- **Every ticket done** → `/bedrock:ship`, then `/bedrock:retro`.
+- **Otherwise** (open tickets but an empty frontier: human tickets, open asks, unmet blockers) → say what each open ticket waits on; suggest no skill.
+
+With no spec named, show the flow below and ask which situation the user is in.
+
+## 3. Bedrock's main flow
+
+The route most work travels. Where a Bedrock skill replaces a stock one, use the Bedrock one.
+
+1. **`/bedrock:setup`**, once per project (replaces `setup-matt-pocock-skills`).
+2. **`/bedrock:boot`**, when the work spans several repos: loads each repo's glossary and ADR folder.
+3. **`/bedrock:grill`** sharpens the idea by interview (replaces `grill-with-docs`). Detour: if a question needs a runnable answer, `/prototype` (stock), then back to the grill.
+4. **`/bedrock:specify`** turns the thread into a spec (replaces `to-spec`).
+5. **`/bedrock:decompose`** splits the spec into one-repo tickets with typed blocking edges (replaces `to-tickets`).
+6. **`/bedrock:implement`** builds a ticket, or the whole spec in spec mode (replaces `implement` and `implement-spec`).
+7. **`/bedrock:standards-review`** reviews a change against the per-language standards files; stock `code-review` still runs inside `implement`.
+8. **`/bedrock:ship`** opens the draft PRs (replaces `pr`).
+9. **`/bedrock:retro`** looks back over the spec and ranks improvements to the agent's environment. It is user-only: suggest it, never start it for the user. The stock `retro` stays the tool for one session.
+
+## 4. On-ramps that route differently
+
+- **A huge, foggy effort** → `/wayfinder` (stock) charts the map; when it clears, go to `/bedrock:specify`, not `to-spec`.
+- **Bugs and requests piling up** → `/triage` (stock); the agent-ready issues it produces go to `/bedrock:implement`.
+- **Something broken** → `/diagnosing-bugs` (stock); the fix goes through `/bedrock:implement`.
+
+## 5. Everything else
+
+For the standalone skills, the vocabulary skills (`domain-modeling`, `codebase-design`) and the phase boundaries (continue, clear, handoff, subagent, compact), point the user at `/ask-matt`. Do not copy its text here.

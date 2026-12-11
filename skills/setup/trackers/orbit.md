@@ -40,7 +40,7 @@ Orbit has its own workflow, so status is native, not a label.
 - `todo`: `orbit reopen <key>` if done or cancelled; `orbit transition <key> promote` if deferred.
 - `running`: `orbit assign <key> --to <name> --kind agent` (no lease) or `orbit claim <key> --by <name>` (lease; then `orbit heartbeat`).
 - `done` and `merged`: `orbit done <key> --by <name> --comment "<note>"`. A parent with open children is refused; never use `--force`, it cancels the children.
-- `blocked`: add the blocker with `link blocker` when it is another issue. For anything else, `orbit transition <key> defer` and comment why; undo with `promote`.
+- `blocked`: add the blocker with `link blocker` when it is another issue. For anything else, use `block on external` when the project's copy has it and the Board reports it; otherwise `orbit transition <key> defer` and comment why (undo with `promote`).
 
 ### assign to user
 `orbit assign <key> --to <user>`. The default kind is `human`, which fits human tickets.
@@ -57,6 +57,91 @@ The issue key (for example `BOARD-12`) in PR bodies. Keys are stable; the lowerc
 ## Fallbacks
 
 If `--parent` is refused as `INVALID_TYPE`, the Board's hierarchy differs: read `orbit show <parent-key>`, pick a child type below the parent's, and pass `--type`. Say so in the run log.
+
+## Optional operations
+
+### block on external
+Requires capability: links
+
+For a `blocked` status whose blocker is not another issue (a vendor, a decision, a date): `orbit link add <key> --type waiting-on --external "<system>:<id>" --url <url>` (`--url` optional). The issue leaves `orbit ready` while the link stands, and is not deferred or commented. Clear it with `orbit link remove <key> --type waiting-on --external "<system>:<id>"`; the issue returns to `orbit ready`. Use this in place of the defer-and-comment path in `move status`.
+
+### record delivery
+Requires capability: properties
+
+Record where one repo's work was delivered, once per repo, on every ticket in that repo and on the spec: `orbit property set <key> delivery-<repo> --value '{"branch":"<branch>","pr":"<pr-url>"}'`. The owner `delivery-<repo>` is a lowercase slug of at most 40 characters (`<repo>` lowercased, other characters as `-`, cut to fit), so each repo has its own property and a re-run replaces it. Leave out `pr` when the repo has none.
+
+### link artifact
+Requires capability: links
+
+Link an ADR, research note or prototype from the spec: `orbit link add <spec-key> --type <adr|research|prototype> --external file:<repo>/<path>`, with `<path>` relative to that repo's root. Repeating the same link changes nothing.
+
+### frontier order
+Requires capability: scheduler
+
+`orbit ready --parent <spec-key> --all --strategy critical-path --json`: `data.issues` lists the unblocked, unclaimed tickets, the one that unblocks the longest dependency chain first. Use it only to order a frontier the skill already computed; it does not replace the frontier rules.
+
+### spec rollup
+Requires capability: hierarchy
+
+`orbit digest <spec-key> --json`: `data.rollup` has `total`, `done`, `cancelled`, `blocked`, `open` and `by_status` over the whole spec subtree. Use the counts as given; do not recount from `orbit list`.
+
+### publish batch
+Requires capability: batch
+
+Publish a whole breakdown as one all-or-nothing commit instead of one command per issue. Write the plan as JSON, `{"operations": [...]}`, in this order, every reference `key:bedrock:<feature>:<id>` (the spec's key is `bedrock:<feature>:spec`):
+
+- one `add` per ticket: `{"op":"add","key":"bedrock:<feature>:<id>","title":...,"type":"task","parent":"key:bedrock:<feature>:spec","labels":[<names.kind.*>, <names.edge.*> if blocked],"body":...}`, plus `touches` and `ticket checks` when those operations apply;
+- one `{"op":"depend","id":"key:...:<blocked>","on":"key:...:<blocker>"}` per blocking edge (the edge label goes in the blocked ticket's `labels`);
+- one `{"op":"link","id":"key:...:<later>","type":"after","to":"key:...:<earlier>"}` per soft link (type `after` or `relates-to`), and `labels` entries for `ships_with`.
+
+`orbit batch --file <plan> --dry-run --json` validates and reports without writing (`data.committed` is `false`). Show that result, and apply with `orbit batch --file <plan> --json` only after the user approves (`data.committed: true`, one Board commit). Any failing op names its index and op in `error.details` and writes nothing. The keys make a re-run safe: tickets already on the Board are matched, not duplicated, and an applied plan re-runs as a no-op (`committed: false`). A failed run leaves the Board unchanged, so fix the plan and run it again whole.
+
+### touches
+Requires capability: properties
+
+The paths a ticket expects to edit, relative to its repo (a directory covers its children), as the `touches` property: `"properties": {"touches": {"paths": ["src/auth"]}}` in the ticket's batch `add`, or `orbit property set <key> touches --value '{"paths": ["src/auth"]}'` on an existing issue, which is how to set it per issue after `create child` when `publish batch` is not used. Set it only when the paths are known.
+
+### ticket checks
+Requires capability: batch
+
+Checks that prove one ticket is done, beyond the repo's verify command, as Orbit's `verification` field: `"verification": "<checks>"` in the ticket's batch `add`, or `--verification "<checks>"` on `orbit add`. Orbit lists no capability for this field; it ships with the batch it is published in, so `batch` gates it.
+
+### event history
+Requires capability: workflow
+
+One ticket's event timeline, oldest first: `orbit history <key> --json`; `data.events` lists `type`, `verb`, `actor`, `at` and `data` (the status change as `from` and `to`). Verbs: `claim` (an `issue.assigned` event with a different `assignee.to` than `from` is a takeover; a `claim` after a lapsed lease with no `release` is a stale lease), `release`, `submit`, `review` (back to `in_progress` is request-changes), `ask`, `answer`, `reopen` (reopen after done), `done`. Reasons and blocker text are in the ticket's comments and checkpoint, not in the events. Orbit lists no history capability: `workflow` is the nearest one, and an Orbit without the command fails; treat that failure as the capability being absent and take the path without it.
+
+## Conventions
+
+Pocock's stock skills (`triage`, `to-tickets`, `wayfinder`) read this section and the three below by heading. Each maps onto the operations above.
+
+- **Create an issue**: `orbit add "<title>" --type task --body-file -`, body on stdin. Pass `--source-key` when the caller has a stable identity.
+- **Read an issue**: `fetch`.
+- **List issues**: `orbit list --json`, narrowed with `--label <name>` (repeatable, all must match), `--status`, `--parent <key>`; add `--include-closed` for done and cancelled.
+- **Make an issue a sub-issue of a parent**: `orbit add "<title>" --type task --parent <parent-key> --body-file -`.
+- **Comment on an issue**: `comment`.
+- **Apply / remove labels**: `orbit label add <key> <label>` / `orbit label remove <key> <label>`. Both are idempotent.
+- **Close**: `orbit done <key> --by <name> --comment "<note>"`; to abandon, `orbit cancel <key> --by <name>`.
+- **Triage roles are labels, not statuses.** The role strings (`needs-triage`, `needs-info`, `ready-for-agent`, `ready-for-human`, `wontfix`, or the project's own in `triage-labels.md`) are applied with `orbit label add`. A triage state change removes the old role label and adds the new one. Orbit's own hold labels (`needs-triage`, `needs-info`, `ready-for-human` by default) keep those issues out of `orbit ready` until removed, which is the intent.
+
+## When a skill says "publish to the issue tracker"
+
+Create an Orbit issue with `create child` when a parent exists, else `orbit add "<title>" --type task --body-file -` (an `epic` for a spec, as `create spec`). Apply labels with `orbit label add`.
+
+## When a skill says "fetch the relevant ticket"
+
+Run `orbit show <key> --json`; it returns the body, labels, links, parent and comments.
+
+## Wayfinding operations
+
+Used by `/wayfinder`. The **map** is an `epic` issue with **child** issues as tickets.
+
+- **Map**: `orbit add "<title>" --type epic --body-file -` plus `orbit label add <map-key> wayfinder:map`, holding the Notes / Decisions-so-far / Fog body.
+- **Child ticket**: `orbit add "<title>" --type task --parent <map-key> --body-file -` plus `orbit label add <key> wayfinder:<type>` (`research`/`prototype`/`grilling`/`task`).
+- **Blocking**: `orbit depend <blocked-key> <blocker-key>`. A ticket is unblocked when every blocker is done or cancelled.
+- **Frontier query**: `orbit ready --parent <map-key> --json`. Orbit already drops blocked, held and claimed issues; first in the result wins.
+- **Claim**: `orbit claim <key> --by <name>`, the session's first write.
+- **Resolve**: `orbit comment add <key> --body-file -` with the answer, then `orbit done <key> --by <name> --comment "resolved"`, then append a context pointer (gist + link) to the map's Decisions-so-far: read the map body with `orbit show <map-key> --json`, add the line, and write it back with `orbit update <map-key> --body-file -`.
 
 ## Default names
 

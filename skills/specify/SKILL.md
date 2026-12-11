@@ -114,3 +114,5 @@ Read the body limit from `docs/agents/issue-tracker.md`: the adapter records it 
 ## Publish
 
 Follow the operations in `issue-tracker.md`: "create spec" for the spec only. Report the spec reference, then the glossary findings, then any size warning. Do not close or modify any pre-existing parent issue.
+
+Then link the ADRs, research notes and prototypes written during this conversation (grilling included) from the new spec with the optional operation "link artifact" (gated as in `skills/setup/trackers/README.md`, "Optional operations"). Without it, skip.
