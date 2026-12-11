@@ -22,7 +22,7 @@ Adapted from mattpocock/skills (`retro`), MIT License.
 
 ## 1. Collect the spec's tickets
 
-Expand the spec to its tickets as `/bedrock:ship` step 1 does (local: the `.scratch/<feature>/issues/` files; remote: the spec issue's children), keeping every status, and note each ticket's `repo`. With the optional operation "spec rollup", take the totals from it.
+Expand the spec to its tickets as `/bedrock:ship` step 1 does (through the adapter's `fetch`), keeping every status, and note each ticket's `repo`. With the optional operation "spec rollup", take the totals from it.
 
 ## 2. Gather the evidence
 
@@ -32,11 +32,13 @@ Expand the spec to its tickets as `/bedrock:ship` step 1 does (local: the `.scra
 |---|---|
 | request-changes verdict, or more than one submit | Coding standards, and Automated checks when a check could have caught it |
 | ask (and its answer) | Spec and decomposition |
-| takeover, or a claim whose lease went stale | Tool economy |
+| takeover (a `claim` that changes the assignee), or a ticket released and claimed again | Tool economy |
 | reopen after done | Automated checks |
-| blocker or waiting-on link open more than a day, or still open | Information access |
+| ask unanswered for more than a day (`at` of `ask` to `answer`, or still open), or a blocker or waiting-on link in the ticket's checkpoint or links | Information access |
 
-**Without it** (the tracker has no event history, or the operation failed): read each ticket's comments and status through the adapter's "fetch" and map what they say to the same categories (a reviewer asking for changes, a question to the user, a ticket that changed hands, a reopened ticket, a stated blocker). Say once in the report that history was not available. This is the normal path on every tracker but Orbit.
+**Without it** (the tracker has no event history, or the operation failed): read each ticket's comments and status through the adapter's "fetch" and map what they say to the same categories (a reviewer asking for changes, a question to the user, a ticket that changed hands, a reopened ticket, a stated blocker). Do not mention the missing history.
+
+**Delegate the reading.** Run one sub-agent per repo (in parallel) to read the ticket evidence and the session logs and return a summary of candidates with their sources; raw comments and logs stay out of this context.
 
 **Session logs, on every tracker**: events cannot show expensive tool calls or slow searches. Search the session logs on this machine for the spec's sessions (Claude Code keeps them under `~/.claude/projects/`, one folder per repo path; match on the spec reference, ticket references and branch names) and read them for Navigation, Tool economy, No-ops and Information access candidates. If none are found, say so and go on.
 
