@@ -58,6 +58,10 @@ The issue key (for example `BOARD-12`) in PR bodies. Keys are stable; the lowerc
 
 If `--parent` is refused as `INVALID_TYPE`, the Board's hierarchy differs: read `orbit show <parent-key>`, pick a child type below the parent's, and pass `--type`. Say so in the run log.
 
+## Optional operations
+
+None.
+
 ## Default names
 
 ```json
