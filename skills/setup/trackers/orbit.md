@@ -60,7 +60,15 @@ If `--parent` is refused as `INVALID_TYPE`, the Board's hierarchy differs: read 
 
 ## Optional operations
 
-None.
+### frontier order
+Requires capability: scheduler
+
+`orbit ready --parent <spec-key> --all --strategy critical-path --json`: `data.issues` lists the unblocked, unclaimed tickets, the one that unblocks the longest dependency chain first. Use it only to order a frontier the skill already computed; it does not replace the frontier rules.
+
+### spec rollup
+Requires capability: hierarchy
+
+`orbit digest <spec-key> --json`: `data.rollup` has `total`, `done`, `cancelled`, `blocked`, `open` and `by_status` over the whole spec subtree. Use the counts as given; do not recount from `orbit list`.
 
 ## Conventions
 
