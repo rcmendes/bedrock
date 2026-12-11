@@ -75,7 +75,7 @@ Pocock's consumer rules, with the real paths filled in from `layout.md`: what to
 
 ### `docs/agents/issue-tracker.md`
 
-The chosen adapter file from `trackers/`, copied verbatim (every operation, the Optional operations section and the Default names block), preceded by its settings (for example `github_repo`). Never write a shorter summary or invent operations: later skills follow these operations by name.
+The chosen adapter file from `trackers/`, copied verbatim (every operation, the Optional operations section, any stock-skill sections the adapter has, and the Default names block), preceded by its settings (for example `github_repo`). Never write a shorter summary or invent operations: later skills follow these operations by name.
 
 ### `docs/agents/triage-labels.md`
 
@@ -99,6 +99,6 @@ Only when F was accepted. Copy `trackers/<tracker>.work-tracking.md` (`orbit.wor
 
 If `layout.md` already exists, ask only what is missing (`isolation`, `verify` per context, and each part of question G independently: the standards questions when `standards` is absent, the design question when `design` is absent), then show the diff and add just those keys, leaving the rest of the file untouched. Offer the `.gitignore` entry again if the isolation is `worktree` and it is missing.
 
-Then refresh the adapter copies, which go stale when bedrock ships a newer adapter. Compare the operations in `docs/agents/issue-tracker.md` (and `docs/agents/work-tracking.md`, if present) with the current `trackers/<tracker>.md` (and `<tracker>.work-tracking.md`) for the tracker recorded there. Where they differ, show the diff and, on the user's yes, replace the operations, Optional operations section and Default names block with the adapter's, keeping the project's own settings (`github_repo`, `jira_project`, ...) and any edits the user marks as intentional. If `issue-tracker.md` names a tracker with no adapter, leave it alone.
+Then refresh the adapter copies, which go stale when bedrock ships a newer adapter. Compare the operations, the Optional operations section, any sections the stock skills look up by heading (`## Conventions`, `## When a skill says "publish to the issue tracker"`, `## When a skill says "fetch the relevant ticket"`, `## Wayfinding operations`) and the Default names block in `docs/agents/issue-tracker.md` (and `docs/agents/work-tracking.md`, if present) with the current `trackers/<tracker>.md` (and `<tracker>.work-tracking.md`) for the tracker recorded there. A section the project's file lacks counts as a difference: show it in the diff as an addition. Where they differ, show the diff and, on the user's yes, replace the operations, the Optional operations section, those sections and the Default names block with the adapter's (adding missing sections), keeping the project's own settings (`github_repo`, `jira_project`, ...) and any edits the user marks as intentional. If `issue-tracker.md` names a tracker with no adapter, leave it alone.
 
 Never overwrite an existing file without showing the diff first.
