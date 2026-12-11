@@ -32,6 +32,12 @@ Prompt-driven, not a script: explore, present, confirm, then write. Lead every q
 
 **F. Work tracking.** Offer only when B is `orbit`, `orbit` is on PATH, and `orbit capabilities --json` returns `ok` with `lease` among its capabilities. Otherwise skip this section without a word. Ask once: "Record claims, checkpoints and questions in the tracker while tickets are built? (recommended: yes)". On no, write nothing.
 
+**G. Standards.** What `/bedrock:standards-review` checks code against. Three questions, in order; for `multi-repo` and `monorepo` ask them for each context, and say so when answers match.
+
+1. **Languages.** Detect them from the context's file extensions (those with a preset are listed in `skills/standards-review/format.md`). Recommend the shipped preset for each detected language and accept it by default.
+2. **Design profile.** Ask: `none` (no design rules), `ddd` (domain-driven design: domain model, value objects, aggregates, ubiquitous language), `hexagonal` (ports and adapters: the domain depends on nothing outside it), or a path to your own file. Recommend `ddd` or `hexagonal` only when the context has evidence, such as `domain/`, `ports/` or `adapters/` folders, and say what was found. Without evidence preselect nothing. `none` is a valid answer.
+3. **Custom standards paths.** Ask for any file of the project's own rules, per language. A language with no preset needs its extensions too.
+
 ## 3. Show a draft, let the user edit, then write
 
 ### `docs/agents/layout.md`
@@ -57,7 +63,7 @@ contexts:                   # multi-repo: repos; monorepo: contexts; single: omi
 
 `verify` sits at the top level for `single` and on each context otherwise.
 
-`layout.md` may also carry `standards` and `design` keys, at the top level or per context. They are optional and defined in `skills/standards-review/format.md`, which is their only definition; setup does not write them yet.
+`layout.md` may also carry `standards` and `design` keys, at the top level or per context. They are optional and defined in `skills/standards-review/format.md`, which is their only definition. Question G writes them as that file says: a `none` design answer writes no `design` key, and presets accepted for every detected language may write no `standards` key.
 
 ### `docs/agents/domain.md`
 
@@ -87,7 +93,7 @@ Only when F was accepted. Copy `trackers/<tracker>.work-tracking.md` (`orbit.wor
 
 ### Re-running on an older project
 
-If `layout.md` already exists, ask only what is missing (`isolation`, `verify` per context), then show the diff and add just those keys, leaving the rest of the file untouched. Offer the `.gitignore` entry again if the isolation is `worktree` and it is missing.
+If `layout.md` already exists, ask only what is missing (`isolation`, `verify` per context, and question G when it has neither `standards` nor `design`), then show the diff and add just those keys, leaving the rest of the file untouched. Offer the `.gitignore` entry again if the isolation is `worktree` and it is missing.
 
 Then refresh the adapter copies, which go stale when bedrock ships a newer adapter. Compare the operations in `docs/agents/issue-tracker.md` (and `docs/agents/work-tracking.md`, if present) with the current `trackers/<tracker>.md` (and `<tracker>.work-tracking.md`) for the tracker recorded there. Where they differ, show the diff and, on the user's yes, replace the operations and Default names block with the adapter's, keeping the project's own settings (`github_repo`, `jira_project`, ...) and any edits the user marks as intentional. If `issue-tracker.md` names a tracker with no adapter, leave it alone.
 
