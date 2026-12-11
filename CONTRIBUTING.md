@@ -11,6 +11,10 @@ Bedrock is a set of prose skills (`skills/<name>/SKILL.md`). Write them as [CODI
 5. Commit, push the branch, and open a PR to `main` whose body ends with `Closes <key>`.
 6. After the PR merges, run `orbit done <key> --by <you> --comment "Merged via PR <n>."` and remove the worktree with `git worktree remove .worktrees/<id>`.
 
+## Model invocation
+
+`disable-model-invocation: true` makes a skill user-only: the model cannot start it with the Skill tool. Set it on skills that write or publish (`specify`, `decompose`, `implement`, `ship`, `setup`, `standards-review`). A skill that another bedrock skill invokes with the Skill tool (`boot`, called by `grill`) must not set it, or the caller breaks silently.
+
 ## Verifying a skill change
 
 There is no test suite. A skill change is checked in three steps:
