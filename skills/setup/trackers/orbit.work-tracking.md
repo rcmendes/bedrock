@@ -28,6 +28,9 @@ Optional. Records a ticket's progress while it is being built, so another agent 
 ### finish
 `orbit done <key> --by <name> --comment "<note>"`. Completes the ticket and releases the claim; run it after the work is merged and the tracker is closed.
 
+### release
+`orbit release <key> --by <name>`. Clears the claim and returns the ticket to ready, for work handed back deliberately; only the agent holding the claim can release it.
+
 ### takeover
 For a ticket whose claim is stale or whose agent is gone.
 1. `orbit show <key> --json`: read the checkpoint (progress, `@<sha>`, next, blocker).
@@ -57,4 +60,4 @@ Requires capability: workflow
 For a ticket in `in_review`, by the merger (`--by <name>`, its own identity):
 - Failed review: `orbit review <key> --verdict request-changes --reason "<findings>" --by <name> --json`. The ticket returns to `in_progress` assigned to its last submitter, with no lease. Re-dispatch with `orbit claim <key> --by <new-name> --steal --worktree --base <integration-branch>` (a plain `claim` is refused as `CLAIM_STALE` for a new name), then submit again.
 - Approval: only after the ticket is merged into the integration branch and verify passed there: `orbit review <key> --verdict approve --by <name> --json`. It closes the ticket as `done`, so its dependents unblock; do not also run "finish".
-- Attempts cap: the Board's `max_attempts` policy rule counts the request-changes verdicts. The Board owner sets it in `config.toml` (a `[[policy.rules]]` entry on `request_changes` with `max_attempts = <n>`); bedrock does not write it, and a Board without it never escalates. The one past the cap returns `data.status` `needs_human` instead of `in_progress`: do not re-dispatch, report the ticket and the last reason to the user.
+- Attempts cap: the Board's `max_attempts` policy rule counts the request-changes verdicts. It is opt-in: setup question F2 writes it (`bedrock-review-attempts`, see `orbit.policy-rules.md`), and a Board without it never escalates. The one past the cap returns `data.status` `needs_human` instead of `in_progress`: do not re-dispatch, report the ticket and the last reason to the user.

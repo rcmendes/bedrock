@@ -26,13 +26,13 @@ Expand the spec to its tickets as `/bedrock:ship` step 1 does (through the adapt
 
 ## 2. Gather the evidence
 
-**With "event history"**: run it for each ticket and map each event to the category it points at. A per-event count is the evidence; read the ticket's comments (the adapter's "fetch") only for the reason behind an event.
+**With "event history"**: run it for each ticket and map each event to the category it points at; the adapter's entry says which of its verbs are request-changes, takeover, stale lease and reopen. A per-event count is the evidence; read the ticket's comments (the adapter's "fetch") only for the reason behind an event.
 
 | Event | Category |
 |---|---|
 | request-changes verdict, or more than one submit | Coding standards, and Automated checks when a check could have caught it |
 | ask (and its answer) | Spec and decomposition |
-| takeover (a `claim` that changes the assignee), or a ticket released and claimed again | Tool economy |
+| takeover, stale lease, or a ticket released and claimed again | Tool economy |
 | reopen after done | Automated checks |
 | ask unanswered for more than a day (`at` of `ask` to `answer`, or still open), or a blocker or waiting-on link in the ticket's checkpoint or links | Information access |
 
@@ -40,7 +40,7 @@ Expand the spec to its tickets as `/bedrock:ship` step 1 does (through the adapt
 
 **Delegate the reading.** Run one sub-agent per repo (in parallel) to read the ticket evidence and the session logs and return a summary of candidates with their sources; raw comments and logs stay out of this context.
 
-**Session logs, on every tracker**: events cannot show expensive tool calls or slow searches. Search the session logs on this machine for the spec's sessions (Claude Code keeps them under `~/.claude/projects/`, one folder per repo path; match on the spec reference, ticket references and branch names) and read them for Navigation, Tool economy, No-ops and Information access candidates. If none are found, say so and go on.
+**Session logs, on every tracker**: events cannot show expensive tool calls or slow searches. Search the session logs on this machine for the spec's sessions (find them where the harness stores them, per repo path, without hard-coding a location; match on the spec reference, ticket references and branch names) and read them for Navigation, Tool economy, No-ops and Information access candidates. If none are found, say so and go on.
 
 ## 3. Find the candidates
 
