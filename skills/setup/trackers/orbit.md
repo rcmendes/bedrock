@@ -58,6 +58,38 @@ The issue key (for example `BOARD-12`) in PR bodies. Keys are stable; the lowerc
 
 If `--parent` is refused as `INVALID_TYPE`, the Board's hierarchy differs: read `orbit show <parent-key>`, pick a child type below the parent's, and pass `--type`. Say so in the run log.
 
+## Conventions
+
+Pocock's stock skills (`triage`, `to-tickets`, `wayfinder`) read this section and the three below by heading. Each maps onto the operations above.
+
+- **Create an issue**: `orbit add "<title>" --type task --body-file -`, body on stdin. Pass `--source-key` when the caller has a stable identity.
+- **Read an issue**: `fetch`.
+- **List issues**: `orbit list --json`, narrowed with `--label <name>` (repeatable, all must match), `--status`, `--parent <key>`; add `--include-closed` for done and cancelled.
+- **Make an issue a sub-issue of a parent**: `orbit add "<title>" --type task --parent <parent-key> --body-file -`.
+- **Comment on an issue**: `comment`.
+- **Apply / remove labels**: `orbit label add <key> <label>` / `orbit label remove <key> <label>`. Both are idempotent.
+- **Close**: `orbit done <key> --by <name> --comment "<note>"`; to abandon, `orbit cancel <key> --by <name>`.
+- **Triage roles are labels, not statuses.** The role strings (`needs-triage`, `needs-info`, `ready-for-agent`, `ready-for-human`, `wontfix`, or the project's own in `triage-labels.md`) are applied with `orbit label add`. A triage state change removes the old role label and adds the new one. Orbit's own hold labels (`needs-triage`, `needs-info`, `ready-for-human` by default) keep those issues out of `orbit ready` until removed, which is the intent.
+
+## When a skill says "publish to the issue tracker"
+
+Create an Orbit issue with `create child` when a parent exists, else `orbit add "<title>" --type task --body-file -` (an `epic` for a spec, as `create spec`). Apply labels with `orbit label add`.
+
+## When a skill says "fetch the relevant ticket"
+
+Run `orbit show <key> --json`; it returns the body, labels, links, parent and comments.
+
+## Wayfinding operations
+
+Used by `/wayfinder`. The **map** is an `epic` issue with **child** issues as tickets.
+
+- **Map**: `orbit add "<title>" --type epic --body-file -` plus `orbit label add <map-key> wayfinder:map`, holding the Notes / Decisions-so-far / Fog body.
+- **Child ticket**: `orbit add "<title>" --type task --parent <map-key> --body-file -` plus `orbit label add <key> wayfinder:<type>` (`research`/`prototype`/`grilling`/`task`).
+- **Blocking**: `orbit depend <blocked-key> <blocker-key>`. A ticket is unblocked when every blocker is done or cancelled.
+- **Frontier query**: `orbit ready --parent <map-key> --json`. Orbit already drops blocked, held and claimed issues; first in the result wins.
+- **Claim**: `orbit claim <key> --by <name>`, the session's first write.
+- **Resolve**: `orbit comment add <key> --body-file -` with the answer, then `orbit done <key> --by <name> --comment "resolved"`, then append a context pointer (gist + link) to the map's Decisions-so-far: read the map body with `orbit show <map-key> --json`, add the line, and write it back with `orbit update <map-key> --body-file -`.
+
 ## Default names
 
 ```json
