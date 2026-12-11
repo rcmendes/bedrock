@@ -14,10 +14,10 @@ Label rule: GitLab creates a missing label on the fly when you pass `--label`. B
 
 ## Operations
 
-### create spec issue
+### create slice parent
 `glab issue create --repo <gitlab_project> --title ... --description-file <spec.md> --yes`. The description holds the whole spec, with every user story inline as a `### US-NN <title>` heading. Stories are not separate issues. Keep the issue number (`iid`) as the spec reference.
 
-### create child ticket
+### create child
 Tickets are the only child issues. `glab work-items create --repo <gitlab_project> --type task --title ... --description-file <ticket.md> --parent <n>`: it attaches the new item as a child of the parent (experimental command; verified on glab 1.138). It has no `--label` flag, so add the kind label afterwards with `glab issue update <child> --label`. If `glab work-items create --help` has no `--parent`, or the parent cannot hold a child, see Fallbacks.
 
 ### link blocker
