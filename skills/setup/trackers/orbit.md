@@ -67,7 +67,7 @@ Publish a whole breakdown as one all-or-nothing commit instead of one command pe
 
 - one `add` per ticket: `{"op":"add","key":"bedrock:<feature>:<id>","title":...,"type":"task","parent":"key:bedrock:<feature>:spec","labels":[<names.kind.*>, <names.edge.*> if blocked],"body":...}`, plus `touches` and `ticket checks` when those operations apply;
 - one `{"op":"depend","id":"key:...:<blocked>","on":"key:...:<blocker>"}` per blocking edge (the edge label goes in the blocked ticket's `labels`);
-- one `link` op per soft link (`after`, `related`), and `labels` entries for `ships_with`.
+- one `{"op":"link","id":"key:...:<later>","type":"after","to":"key:...:<earlier>"}` per soft link (type `after` or `relates-to`), and `labels` entries for `ships_with`.
 
 `orbit batch --file <plan> --dry-run --json` validates and reports without writing (`data.committed` is `false`). Show that result, and apply with `orbit batch --file <plan> --json` only after the user approves (`data.committed: true`, one Board commit). Any failing op names its index and op in `error.details` and writes nothing. The keys make a re-run safe: tickets already on the Board are matched, not duplicated, and an applied plan re-runs as a no-op (`committed: false`). A failed run leaves the Board unchanged, so fix the plan and run it again whole.
 
