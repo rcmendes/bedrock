@@ -39,6 +39,7 @@ Adapted from mattpocock/skills (`to-tickets`), MIT License.
 
    Iterate until they approve.
 7. **Publish** through the operations in `issue-tracker.md`, blockers first so edges can reference real ids.
+   If `issue-tracker.md` has the optional `publish batch` operation and the Board reports its capability (the rule in `trackers/README.md`), publish instead as one batch: build the plan with every ticket, edge, label, and, when those operations apply, each ticket's `touches` and ticket checks; run its dry run and show the result as the final approval step; write nothing until the user approves; then apply it once. A failure leaves the Board unchanged: fix the plan and run it again.
 
 ## Ticket content
 
@@ -54,6 +55,8 @@ The end-to-end behaviour this ticket makes work, from the user's perspective, no
 ```
 
 Marking follows `story-format.md`. Ticket titles stay plain text.
+
+Ticket checks are the checks that prove this ticket done beyond the repo's verify command (a command to run, a state to observe). Write them only when the `ticket checks` operation applies; they do not replace the acceptance criteria.
 
 Set `touches` only when you know the expected paths (relative to the ticket's repo; a directory covers its children). Keep paths and code snippets out of the body; they go stale. Exception: a prototype's decision-rich snippet (state machine, schema, type shape), noted as coming from a prototype.
 

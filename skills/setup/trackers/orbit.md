@@ -60,7 +60,26 @@ If `--parent` is refused as `INVALID_TYPE`, the Board's hierarchy differs: read 
 
 ## Optional operations
 
-None.
+### publish batch
+Requires capability: batch
+
+Publish a whole breakdown as one all-or-nothing commit instead of one command per issue. Write the plan as JSON, `{"operations": [...]}`, in this order, every reference `key:bedrock:<feature>:<id>` (the spec's key is `bedrock:<feature>:spec`):
+
+- one `add` per ticket: `{"op":"add","key":"bedrock:<feature>:<id>","title":...,"type":"task","parent":"key:bedrock:<feature>:spec","labels":[<names.kind.*>, <names.edge.*> if blocked],"body":...}`, plus `touches` and `ticket checks` when those operations apply;
+- one `{"op":"depend","id":"key:...:<blocked>","on":"key:...:<blocker>"}` per blocking edge (the edge label goes in the blocked ticket's `labels`);
+- one `link` op per soft link (`after`, `related`), and `labels` entries for `ships_with`.
+
+`orbit batch --file <plan> --dry-run --json` validates and reports without writing (`data.committed` is `false`). Show that result, and apply with `orbit batch --file <plan> --json` only after the user approves (`data.committed: true`, one Board commit). Any failing op names its index and op in `error.details` and writes nothing. The keys make a re-run safe: tickets already on the Board are matched, not duplicated, and an applied plan re-runs as a no-op (`committed: false`). A failed run leaves the Board unchanged, so fix the plan and run it again whole.
+
+### touches
+Requires capability: properties
+
+The paths a ticket expects to edit, relative to its repo (a directory covers its children), as the `touches` property: `"properties": {"touches": {"paths": ["src/auth"]}}` in the ticket's batch `add`, or `orbit property set <key> touches --value '{"paths": ["src/auth"]}'` on an existing issue. Set it only when the paths are known.
+
+### ticket checks
+Requires capability: batch
+
+Checks that prove one ticket is done, beyond the repo's verify command, as Orbit's `verification` field: `"verification": "<checks>"` in the ticket's batch `add`, or `--verification "<checks>"` on `orbit add`. Orbit lists no capability for this field; it ships with the batch it is published in, so `batch` gates it.
 
 ## Conventions
 
