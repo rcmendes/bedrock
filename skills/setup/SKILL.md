@@ -75,7 +75,7 @@ Pocock's consumer rules, with the real paths filled in from `layout.md`: what to
 
 ### `docs/agents/issue-tracker.md`
 
-The chosen adapter file from `trackers/`, copied verbatim (every operation, every stock-skill section and the Default names block), preceded by its settings (for example `github_repo`). Never write a shorter summary or invent operations: later skills follow these operations by name.
+The chosen adapter file from `trackers/`, copied verbatim (every operation, any stock-skill sections the adapter has, and the Default names block), preceded by its settings (for example `github_repo`). Never write a shorter summary or invent operations: later skills follow these operations by name.
 
 ### `docs/agents/triage-labels.md`
 
