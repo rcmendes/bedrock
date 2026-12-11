@@ -65,6 +65,16 @@ Requires capability: links
 
 For a `blocked` status whose blocker is not another issue (a vendor, a decision, a date): `orbit link add <key> --type waiting-on --external "<system>:<id>" --url <url>` (`--url` optional). The issue leaves `orbit ready` while the link stands, and is not deferred or commented. Clear it with `orbit link remove <key> --type waiting-on --external "<system>:<id>"`; the issue returns to `orbit ready`. Use this in place of the defer-and-comment path in `move status`.
 
+### record delivery
+Requires capability: properties
+
+Record where one repo's work was delivered, once per repo, on every ticket in that repo and on the spec: `orbit property set <key> delivery-<repo> --value '{"branch":"<branch>","pr":"<pr-url>"}'`. The owner `delivery-<repo>` is a lowercase slug of at most 40 characters (`<repo>` lowercased, other characters as `-`, cut to fit), so each repo has its own property and a re-run replaces it. Leave out `pr` when the repo has none.
+
+### link artifact
+Requires capability: links
+
+Link an ADR, research note or prototype from the spec: `orbit link add <spec-key> --type <adr|research|prototype> --external file:<repo>/<path>`, with `<path>` relative to that repo's root. Repeating the same link changes nothing.
+
 ## Conventions
 
 Pocock's stock skills (`triage`, `to-tickets`, `wayfinder`) read this section and the three below by heading. Each maps onto the operations above.

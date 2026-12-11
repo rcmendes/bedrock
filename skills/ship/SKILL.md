@@ -96,7 +96,11 @@ glab mr create --draft --source-branch <branch> --target-branch <base> --title "
 
 An early PR cannot list siblings created after it. Once all PRs exist, for each PR **created in this run** whose Related PRs or Ships with is now incomplete, rebuild its body from `<repo>.placeholders.md` with the complete lists, write it to `<repo>.md` and update the PR (`gh pr edit <url> --body-file <repo>.md` or the `glab` equivalent). Skip when fewer than two PRs exist.
 
-## 7. Report
+## 7. Record delivery
+
+Optional operation "record delivery" (gated as in `skills/setup/trackers/README.md`, "Optional operations"). For each repo with a PR (created or reused), run it with the repo's branch and PR URL on every ticket in that repo and on the spec. Without it, skip.
+
+## 8. Report
 
 | # | Repository | Status | PR |
 |---|---|---|---|
