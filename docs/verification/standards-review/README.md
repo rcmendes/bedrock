@@ -1,6 +1,6 @@
 # standards-review verification
 
-Run on 2026-12-11. One run per language on a scratch repo with planted violations. The `ddd` and `hexagonal` profiles were run only in the Kotlin and TypeScript repos.
+Run on 2026-12-11. One run per language on a scratch repo with planted violations. The `ddd` and `hexagonal` profiles were run only in the Kotlin and TypeScript repos. A real-repo Rust run against Orbit followed; its findings are agent-judged and recorded in `orbit-report.md`.
 
 ## Method
 
@@ -17,10 +17,14 @@ One agent planted violations (and decoys the rules allow) from the rule files an
 
 Totals: 34 plants found, 8 decoys not flagged, 8 unplanted findings. None of the unplanted findings was judged, so some may be real breaches.
 
+## Real repository
+
+The Orbit run is in `orbit-report.md`: the original agent-judged findings, the public-API clarification, and the pinned rerun that no longer reported RS-13 or RS-09.
+
 ## Not tried
 
 - `ddd` and `hexagonal` on Go and Rust.
-- Any real project.
+- Real projects other than Orbit.
 
 ## Caveats
 
