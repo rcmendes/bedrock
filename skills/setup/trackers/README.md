@@ -29,7 +29,7 @@ An adapter may add an `## Optional operations` section after its required operat
 Rule for every skill: use an optional operation only when both hold, otherwise behave exactly as without it, with no error and no mention to the user:
 
 1. the project's copy of the adapter (`docs/agents/issue-tracker.md`) has that operation, and
-2. `orbit capabilities --json` returns `ok` and lists its capability.
+2. the tracker reports the capability: for Orbit, `orbit capabilities --json` returns `ok` and lists it. A tracker with no such listing never reports one, so its optional operations stay unused.
 
 A project whose copy predates the operation, or a Board that does not report the capability, takes the existing path. Required operations are never gated.
 
