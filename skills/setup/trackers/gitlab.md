@@ -2,15 +2,23 @@
 
 Access: the `glab` CLI. Required setting: `gitlab_project` (`group/project`, subgroups allowed), the one project that holds every issue, because work can span several repos. Pass it as `--repo <gitlab_project>` on every call.
 
+Body limit: 1000000 characters
+
+The limit comes from GitLab's instance limits docs ("Size of comments and descriptions of issues, merge requests, and epics": about 1 million characters, about 1 MB). Over the limit GitLab rejects the issue and creates nothing, so specify checks the spec length first and never truncates. Self-managed instances may set a lower limit.
+
+Markdown: pass issue descriptions through unchanged, so bold actors, italic glossary terms and `### US-NN` headings reach GitLab as written. Always give the body as a file (`--description-file`) or on stdin; never build it inside a shell-escaped string.
+
+Status: this adapter was written from the glab docs and is untested against a real GitLab project.
+
 Label rule: GitLab creates a missing label on the fly when you pass `--label`. Before any `--label` or `--unlabel`, check that the label exists with `glab label list --repo <gitlab_project>`. When one is missing, report it and ask the user (or offer to create it, on the user's yes); never let a command create a label silently, and never run `glab label create` unasked.
 
 ## Operations
 
 ### create slice parent
-`glab issue create --repo <gitlab_project> --title ... --description ... --yes`. Keep the issue number (`iid`) as the parent reference. Use `--description-file` for long bodies.
+`glab issue create --repo <gitlab_project> --title ... --description-file <spec.md> --yes`. The description holds the whole spec, with every user story inline as a `### US-NN <title>` heading. Stories are not separate issues. Keep the issue number (`iid`) as the spec reference.
 
 ### create child
-`glab work-items create --repo <gitlab_project> --type task --title ... --description-file ... --parent <n>`: it attaches the new item as a child of the parent (experimental command; verified on glab 1.138). It has no `--label` flag, so add the kind label afterwards with `glab issue update <child> --label`. If `glab work-items create --help` has no `--parent`, or the parent cannot hold a child, see Fallbacks.
+Tickets are the only child issues. `glab work-items create --repo <gitlab_project> --type task --title ... --description-file <ticket.md> --parent <n>`: it attaches the new item as a child of the parent (experimental command; verified on glab 1.138). It has no `--label` flag, so add the kind label afterwards with `glab issue update <child> --label`. If `glab work-items create --help` has no `--parent`, or the parent cannot hold a child, see Fallbacks.
 
 ### link blocker
 Use the native relationship: `glab api --method POST "projects/<url-encoded gitlab_project>/issues/<m>/links" -f target_project_id=<id> -f target_issue_iid=<n> -f link_type=is_blocked_by`, where `m` is the blocked issue and `n` the blocker. `blocks` links need GitLab Premium; on Free the API refuses them with `403 Blocked issues not available for current license` (verified on gitlab.com Free), so see Fallbacks. Also add the edge label (`names.edge.<snapshot|merge|release>`) to the blocked issue with `glab issue update <m> --label`.

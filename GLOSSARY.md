@@ -4,6 +4,20 @@ A setup layer over Matt Pocock's engineering skills that adds multi-repo workspa
 
 ## Language
 
+### Specifying
+
+**Spec**:
+The one document that describes a feature: a single file (local `spec.md`) or a single tracker issue, holding its user stories inline.
+_Avoid_: PRD, feature doc
+
+**Story**:
+What one **Actor** gets, written as a `### US-NN <title>` heading inside the spec's User Stories section, with a `Repo: <name>` line in multi-repo workspaces. It has no status and no file or issue of its own; tickets, not stories, are what gets built.
+_Avoid_: user story file, story issue, requirement
+
+**Actor**:
+Who a story is written for: the "As a" part of a story.
+_Avoid_: user, persona, role
+
 ### Implementing
 
 **Ticket mode**:
