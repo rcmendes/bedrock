@@ -60,7 +60,15 @@ If `--parent` is refused as `INVALID_TYPE`, the Board's hierarchy differs: read 
 
 ## Optional operations
 
-None.
+### record delivery
+Requires capability: properties
+
+Record where one repo's work was delivered, once per repo, on every ticket in that repo and on the spec: `orbit property set <key> delivery-<repo> --value '{"branch":"<branch>","pr":"<pr-url>"}'`. The owner `delivery-<repo>` is a lowercase slug of at most 40 characters (`<repo>` lowercased, other characters as `-`, cut to fit), so each repo has its own property and a re-run replaces it. Leave out `pr` when the repo has none.
+
+### link artifact
+Requires capability: links
+
+Link an ADR, research note or prototype from the spec: `orbit link add <spec-key> --type <adr|research|prototype> --external file:<repo>/<path>`, with `<path>` relative to that repo's root. Repeating the same link changes nothing.
 
 ## Conventions
 
