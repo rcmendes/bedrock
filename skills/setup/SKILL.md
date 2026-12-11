@@ -57,6 +57,8 @@ contexts:                   # multi-repo: repos; monorepo: contexts; single: omi
 
 `verify` sits at the top level for `single` and on each context otherwise.
 
+`layout.md` may also carry `standards` and `design` keys, at the top level or per context. They are optional and defined in `skills/standards-review/format.md`, which is their only definition; setup does not write them yet.
+
 ### `docs/agents/domain.md`
 
 Pocock's consumer rules, with the real paths filled in from `layout.md`: what to read before exploring (every glossary and ADR folder that touches the area), and "if a file is missing, proceed silently". Multi-repo: state that each repo has its own glossary and ADRs and the agent reads those of every repo the work touches.
