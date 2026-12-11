@@ -109,8 +109,8 @@ Read the body limit from `docs/agents/issue-tracker.md`: the adapter records it 
 
 - Over the limit: stop. Publish nothing. Tell the user the length, the limit, and that the spec must be shortened or split; never truncate.
 - Within 10% of the limit: publish, and warn with the length and the limit.
-- `Body limit: none`, or no such line (for example Jira, Linear, Orbit, `other`): skip the check and tell the user it was skipped. A note that the number is unverified does not change the check.
+- `Body limit: none`, or no such line (for example Jira, Linear, `other`): skip the check and tell the user it was skipped. A note that the number is unverified does not change the check.
 
 ## Publish
 
-Follow the operations in `issue-tracker.md`: "create slice parent" for the spec only. Report the spec reference, then the glossary findings, then any size warning. Do not close or modify any pre-existing parent issue.
+Follow the operations in `issue-tracker.md`: "create spec" for the spec only. Report the spec reference, then the glossary findings, then any size warning. Do not close or modify any pre-existing parent issue.
