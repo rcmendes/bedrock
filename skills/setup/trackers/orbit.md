@@ -75,6 +75,16 @@ Requires capability: links
 
 Link an ADR, research note or prototype from the spec: `orbit link add <spec-key> --type <adr|research|prototype> --external file:<repo>/<path>`, with `<path>` relative to that repo's root. Repeating the same link changes nothing.
 
+### frontier order
+Requires capability: scheduler
+
+`orbit ready --parent <spec-key> --all --strategy critical-path --json`: `data.issues` lists the unblocked, unclaimed tickets, the one that unblocks the longest dependency chain first. Use it only to order a frontier the skill already computed; it does not replace the frontier rules.
+
+### spec rollup
+Requires capability: hierarchy
+
+`orbit digest <spec-key> --json`: `data.rollup` has `total`, `done`, `cancelled`, `blocked`, `open` and `by_status` over the whole spec subtree. Use the counts as given; do not recount from `orbit list`.
+
 ## Conventions
 
 Pocock's stock skills (`triage`, `to-tickets`, `wayfinder`) read this section and the three below by heading. Each maps onto the operations above.
