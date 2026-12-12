@@ -17,7 +17,7 @@ Bedrock is a set of prose skills (`skills/<name>/SKILL.md`). Write them as [CODI
 
 ## Verifying a skill change
 
-There is no test suite. A skill change is checked in three steps:
+Prose skills are checked in three steps below. Walkthrough's standard-library helpers also have automated tests: run `python3 -B -m unittest discover -s skills/walkthrough/tests -v` from the repo root. They exercise scratch Git repositories, source/excerpt validation, mocked GitHub collection and safe rendering/export; they do not replace a live skill run.
 
 - Load your checkout with `claude --plugin-dir <path-to-your-worktree>` and run the skill on a scratch project.
 - Confirm the behaviour the issue's acceptance criteria describe, and say in the PR what you ran and what you did not.
