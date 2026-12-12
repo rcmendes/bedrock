@@ -11,9 +11,9 @@ Method: remove the profile record, add a temporary workflow holding the old and 
 | koinkids | done 326, ready 12, triage 2, cancelled 2 | done 326, ready 14 (2 with `needs-triage`), cancelled 2 | healthy | healthy | none |
 | exatiq | done 61, ready 13, cancelled 2 | unchanged | 76 CORRUPT_TASK errors | healthy | none |
 | teramigo-hub | Done 640, Cancelled 25, Ready 45, In Progress 1 | done 640, cancelled 25, ready 46 | healthy | healthy | TERAMIGO-685 |
-| atlas | Done 71, Triage 10, In Progress 1 | done 71, ready 10 (9 with `needs-triage`), In Progress 1 | healthy | healthy | none |
+| atlas | Done 71, Triage 10, In Progress 1 | done 72, ready 10 (9 with `needs-triage`) | healthy | healthy | none |
 
 - **exatiq** needed no transitions: its issue files already used the standard lowercase statuses, and only the profile's `[workflow]` made Orbit reject them. Removing it made the Board readable.
-- **atlas is not finished.** ATLAS-75 holds a live claim (lease until 21:55 UTC on the run day), so it was left `In Progress`, and the Board keeps its temporary workflow. Re-run the script once the claim ends, or release it by hand; then drop `[workflow]` and re-check `orbit doctor`. The acceptance criterion "no profile record and no custom workflow" is unmet for atlas until then.
+- **atlas** finished in a second pass: ATLAS-75 held a live claim during the first run, so it was skipped and the temporary workflow kept. Once its holder finished it (status Done), the rerun dropped the custom workflow. Nobody's claim was taken over.
 - **Leases:** all ten eztally and all four lumiquo released issues had expired leases (latest 2026-11-20), read from each Board's backup tag. TERAMIGO-685 had no assignee and no lease.
 - **Not checked:** `needs-info` mapping, because no Board had a `Needs Info` issue.
