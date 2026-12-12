@@ -70,6 +70,16 @@ _Avoid_: architecture style, pattern pack
 One place where the code breaks a rule, reported with the rule id, the location and the quoted lines, and ranked with a recommended fix. The user approves or rejects it.
 _Avoid_: violation, issue
 
+### Explaining changes
+
+**Change walkthrough**:
+An evidence-backed explanation of how a ticket or spec changes the system, distinguishing observed behavior, inferences and unknowns. Independent flows need not have a shared execution order.
+_Avoid_: history, review
+
+**Flow explanation**:
+An explanation of how the system works at a particular revision, rather than what one change alters.
+_Avoid_: change walkthrough
+
 ### Retro
 
 **Retro**:
