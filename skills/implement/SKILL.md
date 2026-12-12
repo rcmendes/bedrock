@@ -57,7 +57,7 @@ Run typechecking regularly, single test files regularly, and the verify command 
 
 ## 5. Commit and review
 
-1. Commit the work to the isolated branch. Follow the repo's commit conventions; no AI attribution.
+1. Commit the work to the isolated branch. Before staging, inspect `git status` and `git diff` for both staged and unstaged changes. Stage only the paths the ticket owns, by name (`git add <path> ...`): never `git add -A`, `git add .` or `git commit -a`, and never stage a tracked modification that is not part of the work. Unrelated changes, tracked or untracked, stay untouched and unstaged — they belong to the user's tree, not this commit. Follow the repo's commit conventions; no AI attribution.
 2. Call the Skill tool with "code-review" on the work.
 3. Commit the fixes on top as a separate commit.
 4. Report the branch, the base, the commits, the verify result, and any acceptance criterion not met. Do not merge, and do not push unless asked.
