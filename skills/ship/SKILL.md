@@ -10,6 +10,8 @@ Turn a finished spec or ticket set into a set of draft PRs, one per repo, opened
 
 Adapted from kinetic's `ship` skill. Kinetic read repos, branches, tickets, rulings and verify results from run state; bedrock has none of that, so everything comes from the tracker tickets, `layout.md` and the repos themselves.
 
+The deterministic steps are scripted in `scripts/ship.py`, relative to this installed SKILL.md: it parses the `origin` remote, normalizes the existing-PR lookup and computes the merge order from declared edges, printing JSON. Resolve its absolute path once as `<helper>` and call it with `python3 -B`; do not redo those steps by hand. Python 3.9+ and Git are required; the `prs` lookup also needs `gh` or `glab` matching the remote's host.
+
 ## Read first
 
 - `docs/agents/layout.md` and `docs/agents/issue-tracker.md`. If one is missing, tell the user to run `/bedrock:setup` and stop.
@@ -37,19 +39,20 @@ Keep only tickets whose status is done or merged (the adapter's `names.status.do
 
 - One PR per repo that has shipped tickets. Repo names and paths come from `layout.md`.
 - Branch and base per repo: default to the repo's current branch (never its remote default) and the remote's default branch as base. If a repo's work sits on several branches, ask which to ship. Confirm the branch/base pairs with the user in one table before writing bodies.
-- Merge order: build the repo DAG from `blocked_by` edges between tickets of different repos. A `merge` or `release` edge means the blocked ticket's repo ships after the blocker's; a `snapshot` edge orders the same way and is noted as pinned. Repos with no edges between them keep the order the user gave or alphabetical. A cycle means two repos each wait on the other: stop and show it.
-- `ships_with` groups merge at the same position and get the "Merge together with" line in every member's body.
+- Merge order: build the repo DAG from `blocked_by` edges between tickets of different repos. A `merge` or `release` edge means the blocked ticket's repo ships after the blocker's; a `snapshot` edge orders the same way and is noted as pinned. Repos with no edges between them keep the order the user gave or alphabetical: pass them to the helper in that order. Dependency files (`pom.xml`, `package.json`, `build.gradle`) may suggest candidate edges to confirm with the user, but only declared ticket edges go in.
+  Feed the resolved edges to `python3 -B <helper> order` on stdin as `{"repos": [...], "edges": [{"repo": <later repo>, "after": <earlier repo>, "type": "merge|release|snapshot"}], "groups": [ships-with member lists]}`; it prints the order, each repo's merge `positions` and any `cycle`. A non-empty `cycle` means two repos each wait on the other: stop and show it. An `error` means the input contradicts itself (a group that would move a repo past its dependent, an edge outside the shipped set): show it and ask the user to fix the declarations.
+- `ships_with` groups merge at the same position (the helper's `positions` give it) and get the "Merge together with" line in every member's body.
 
 ## 3. Pre-flight, per repo in merge order
 
 1. `git -C <path> status --porcelain`. Uncommitted changes mean work was left behind: stop and show them.
 2. `git -C <path> fetch origin <base>`.
-3. Look up PRs already on the head branch. GitHub: `gh pr list --head <branch> --state all --json number,url,state` from the repo path. GitLab: `glab mr list --source-branch <branch>`. Pick the tool from `git -C <path> remote -v`.
-   - An **open** PR is reused: record its URL, do not push or edit it. It still counts in other PRs' Depends on and Related PRs.
-   - Only **merged or closed** PRs: skip the repo and report it; do not open a second PR from the same branch.
-   - The lookup fails: an unknown answer is not "no PR". Show the error and ask whether to retry or skip the repo.
-   - None: the repo needs a PR.
-   - A remote that is neither GitHub nor GitLab: write the bodies anyway and hand the user the push and PR commands.
+3. Look up PRs already on the head branch: `python3 -B <helper> prs <path> <branch>`. It reads the `origin` remote, picks the PR CLI (`gh` for GitHub, `glab` for GitLab) and prints one normalized `state`; its `slug` is the `<org>/<repo>` used in `<org>/<repo>#<n>` references (`python3 -B <helper> remote <path>` prints the same parse when only the remote is needed).
+   - `open`: an **open** PR is reused: record its URL, do not push or edit it. It still counts in other PRs' Depends on and Related PRs.
+   - `closed`: only **merged or closed** PRs exist: skip the repo and report it; do not open a second PR from the same branch.
+   - `unknown`: the lookup failed: an unknown answer is not "no PR". Show the error and ask whether to retry or skip the repo.
+   - `none`: the repo needs a PR.
+   - `unsupported`: a remote that is neither GitHub nor GitLab: write the bodies anyway and hand the user the push and PR commands.
 
 Title: `<spec reference>: <spec title>` — for a local spec, the feature name and the spec's title; for a remote spec, the adapter's ticket reference and the spec issue's title.
 
@@ -174,4 +177,4 @@ Add one line under Description in every body when there are two or more PRs: "Me
 - GitHub markdown for readability, not decoration: tables for decisions and related PRs, the alert for merge blockers only, task lists for dependencies, `<org>/<repo>#<n>` shorthand so links autolink, backticks for identifiers. Long evidence goes in `<details><summary>...</summary>`. No headings deeper than `####`.
 - No CI directive lines; Depends on and the merge order carry the dependency.
 
-Door and blast radius adapted from mattpocock/skills (pr), MIT License. Ported from kinetic's ship skill.
+Door and blast radius adapted from mattpocock/skills (pr), MIT License. Ported from kinetic's ship skill. The `scripts/ship.py` helpers adapt ideas from investor-toolkit's open-multi-repo-prs (remote parsing, three-state PR lookup, dependency ordering); the implementation is original.
